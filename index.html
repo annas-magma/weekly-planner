@@ -374,14 +374,29 @@
   .status-dot { cursor: pointer; }
 
   .task-delete, .task-edit-btn { opacity: 0; transition: opacity 0.15s; }
-  .task-delete { color: var(--rose); font-size: 17px; }
+  /* The delete cross takes no room until hover: it floats over the right end
+     of the row instead of reserving a column next to the title. */
+  .task-delete {
+    color: var(--rose);
+    font-size: 17px;
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    background: var(--surface-hover);
+    box-shadow: -8px 0 6px var(--surface-hover);
+  }
+  .task:hover .task-delete { pointer-events: auto; }
   .task-delete:hover { background: var(--rose-bg); color: var(--rose-text); }
   .task:hover .task-delete, .task:hover .task-edit-btn { opacity: 1; }
 
   .deadline-pill {
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 5px;
+    font-size: 10px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    min-width: 20px;
+    text-align: center;
     background: var(--primary-tint);
     color: var(--primary-deep);
     white-space: nowrap;
@@ -662,16 +677,120 @@
   }
 
   .recurring-badge {
+    margin-left: -6px;
+    opacity: 0.8;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
     flex-shrink: 0;
     color: var(--primary-deep);
   }
 
-  .recurring-badge svg { width: 13px; height: 13px; }
+  .recurring-badge svg { width: 10px; height: 10px; }
+
+  .series-count {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--primary-deep);
+    background: var(--primary-tint);
+    border-radius: 999px;
+    padding: 1px 6px;
+  }
+
+  /* ---------- Repeat picker (Google Calendar style) ---------- */
+  .repeat-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+  }
+
+  .repeat-wrap svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+  .repeat-select {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 12px;
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .repeat-select.on { color: var(--primary-deep); border-color: var(--primary); background: var(--primary-tint); }
+  .repeat-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.18); }
+
+  .rr-modal { width: 380px; }
+  .rr-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; color: var(--text); flex-wrap: wrap; }
+  .rr-row > .rr-label { width: 100%; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .rr-row input[type="number"], .rr-row input[type="date"], .rr-row select {
+    padding: 6px 8px;
+    font-size: 13px;
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .rr-row input[type="number"] { width: 64px; }
+  .rr-days { display: flex; gap: 6px; }
+  .rr-day {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0;
+  }
+  .rr-day.on { background: var(--primary-deep); border-color: var(--primary-deep); color: white; }
+  .rr-hint { font-size: 11px; color: var(--text-subtle); width: 100%; }
+  .rr-ends label { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; cursor: pointer; }
+  .rr-ends label > span { width: 52px; }
+  .rr-ends input:disabled { opacity: 0.45; }
+  .rr-summary { font-size: 12px; color: var(--primary-deep); background: var(--primary-tint); border-radius: 6px; padding: 7px 10px; margin-bottom: 14px; }
+  .rr-actions { flex-direction: row; justify-content: flex-end; }
+  .rr-actions .modal-btn-primary { text-align: center; }
+
+  /* ---------- Category picker / delete ---------- */
+  .catpick-modal { width: 380px; }
+  .catpick-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; max-height: 40vh; overflow-y: auto; }
+  .catpick-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    font-size: 13px;
+    color: var(--text);
+  }
+  .catpick-chip svg { width: 13px; height: 13px; color: var(--chip, var(--primary)); }
+  .catpick-chip:hover { border-color: var(--chip, var(--primary)); background: var(--primary-tint); }
+  .catpick-empty { font-size: 13px; color: var(--text-subtle); }
+  .catpick-new { display: flex; gap: 8px; margin-bottom: 8px; }
+  .catpick-new input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .catpick-new input:focus { outline: none; border-color: var(--primary); }
+  .catpick-new .modal-btn-primary { text-align: center; }
+  .modal-section-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; }
+  .modal-btn-primary small { display: block; font-size: 11px; color: var(--text-subtle); font-weight: 400; margin-top: 2px; }
 
   .modal-overlay {
     position: fixed;
@@ -826,7 +945,51 @@
     white-space: nowrap;
   }
 
+  .notes-pop { display: flex; gap: 6px; }
   .notes-pop-btn:hover { background: var(--primary-tint); border-color: var(--primary); }
+
+  .hours-timer, .hours-holiday {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+  .hours-timer { background: var(--rose-bg); color: var(--rose-text); }
+  .hours-timer b { font-variant-numeric: tabular-nums; }
+  .hours-timer span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hours-timer button { padding: 3px 9px; border-radius: 6px; font-size: 12px; background: var(--surface); border: 1px solid currentColor; color: inherit; }
+  .hours-holiday { background: #e6f6ef; color: #0f766e; }
+
+  .holiday-list { margin-bottom: 14px; }
+  .holiday-row { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 4px 0; border-bottom: 1px solid var(--border-soft); }
+  .holiday-row span { flex: 1; }
+  .holiday-empty { font-size: 13px; color: var(--text-subtle); }
+
+  .move-week { display: flex; align-items: center; gap: 6px; }
+  .move-week button {
+    width: 26px;
+    height: 24px;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    font-size: 10px;
+  }
+  .move-week button:hover { border-color: var(--primary); color: var(--primary-deep); background: var(--primary-tint); }
+  .move-week-label { font-size: 12px; font-weight: 600; color: var(--text); min-width: 20px; text-align: center; }
+  #prev-week.week-drop, #next-week.week-drop {
+    background: var(--primary-deep);
+    color: white;
+    transform: scale(1.15);
+    box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.25);
+  }
+
+  #focus-btn.active { background: var(--primary-deep); color: white; border-color: var(--primary-deep); }
+  .focus-empty { grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 15px; }
   .notes-pop-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
 
   .notes-badge {
@@ -939,6 +1102,15 @@
 
   .note-line:hover { background: rgba(255, 245, 219, 0.45); }
 
+  /* A plain note is one free-flowing block (Google Keep style) - no marker,
+     no ruled line, just text that wraps and grows. */
+  .note-line[data-type="text"] {
+    padding: 7px 0 7px 30px;
+    border-bottom: none;
+  }
+
+  .note-line[data-type="text"] .note-marker { display: none; }
+
   .note-marker {
     width: 22px;
     min-height: 24px;
@@ -946,13 +1118,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  .note-bullet {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--primary);
   }
 
   .note-check {
@@ -1253,6 +1418,38 @@
 
   .hours-tabs button:hover { color: var(--primary-deep); background: var(--primary-tint); }
 
+  .hours-tabs button { position: relative; }
+  .tab-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber, #f59e0b);
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+  .hours-suggest {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fff8e6;
+    border: 1px solid #f6dfa6;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .hours-suggest-head { font-weight: 700; margin-bottom: 2px; }
+  .hours-suggest-why { color: var(--text-muted); margin-bottom: 8px; }
+  .hours-suggest-row { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+  .hours-suggest-row .sw { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .hours-suggest-row .lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hours-suggest-row .from { color: var(--text-subtle); }
+  .hours-suggest-row .to { font-weight: 700; color: var(--primary-deep); }
+  .hours-suggest-row.flag .lbl { font-weight: 600; }
+  .hours-suggest-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .hours-suggest-actions button { padding: 5px 10px; border-radius: 6px; font-size: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .hours-suggest-actions .use { background: var(--primary-deep); color: white; border-color: var(--primary-deep); }
+
   .hours-tabs button.active {
     background: var(--surface);
     color: var(--primary-deep);
@@ -1339,7 +1536,28 @@
   .hours-total b { color: var(--primary-deep); font-weight: 700; }
   .hours-total.over b { color: var(--amber-text); }
 
-  .hours-actions { display: flex; gap: 6px; margin-top: 10px; }
+  .hours-stamp {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--text-subtle);
+  }
+
+  .hours-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .hours-play {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 8px;
+    line-height: 16px;
+    text-align: center;
+    color: var(--text-subtle);
+    background: transparent;
+    border: 1px solid var(--border);
+  }
+  .hours-play:hover { color: var(--primary-deep); border-color: var(--primary); }
+  .hours-play.on { color: white; background: var(--rose-text); border-color: var(--rose-text); }
 
   .hours-add, .hours-plan-btn {
     flex: 1;
@@ -1358,6 +1576,27 @@
   }
 
   .hours-plan-btn { color: var(--text-muted); }
+  .hours-log-btn { flex: 0 0 auto; padding: 6px 12px; }
+
+  .hlog-modal { width: 420px; }
+  .hlog-list { max-height: 55vh; overflow-y: auto; margin-bottom: 16px; }
+  .hlog-day + .hlog-day { margin-top: 12px; }
+  .hlog-day-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 4px;
+  }
+  .hlog-row { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
+  .hlog-time { color: var(--text-subtle); font-size: 11px; width: 40px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .hlog-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+  .hlog-val { font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
+  .hlog-row.neg .hlog-val { color: var(--rose-text); }
+  .hlog-tag { font-size: 10px; color: var(--text-subtle); font-weight: 500; }
 
 
   /* ---------- Time dialogs ---------- */
@@ -1502,39 +1741,7 @@
   .intent-summary b { color: var(--primary-deep); }
   .intent-summary.over b { color: var(--rose-text); }
 
-  .intent-week {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 11px;
-    margin-bottom: 14px;
-    background: var(--surface-soft);
-    border: 1px solid var(--border-soft);
-    border-radius: 8px;
-  }
-
-  .intent-week label {
-    flex: 1;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-muted);
-  }
-
-  .intent-week input {
-    width: 76px;
-    padding: 6px 9px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-    background: var(--surface);
-    text-align: right;
-  }
-
-  .intent-week input:focus { outline: none; border-color: var(--primary); }
-  .intent-week .intent-week-unit { font-size: 12px; color: var(--text-subtle); }
+  .intent-unit { font-size: 12px; color: var(--text-subtle); flex-shrink: 0; }
 
   /* ---------- Slice colour picker ---------- */
 
@@ -1583,6 +1790,7 @@
       <button id="next-week" title="Next week">▶</button>
     </div>
     <button id="today-btn">Today</button>
+    <button id="focus-btn" title="Show only what is due today, plus anything overdue">Due today</button>
     <div class="spacer"></div>
     <button id="undo-btn" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
     <button id="redo-btn" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
@@ -1602,7 +1810,7 @@
         <span class="hours-heading" id="hours-heading">Time this week</span>
         <div class="hours-tabs">
           <button type="button" data-hours-view="actual">Actual</button>
-          <button type="button" data-hours-view="plan">Plan</button>
+          <button type="button" data-hours-view="plan">Plan<span class="tab-dot" id="plan-dot" hidden></span></button>
         </div>
       </div>
       <div class="hours-main">
@@ -1610,17 +1818,23 @@
         <div class="hours-side">
           <div class="hours-legend" id="hours-legend"></div>
           <div class="hours-total" id="hours-total"></div>
+          <div class="hours-stamp" id="hours-stamp"></div>
         </div>
       </div>
+      <div class="hours-timer" id="hours-timer" hidden></div>
+      <div class="hours-holiday" id="hours-holiday" hidden></div>
+      <div class="hours-suggest" id="hours-suggest" hidden></div>
       <div class="hours-actions">
         <button type="button" id="add-hours-btn" class="hours-add">+ Add hours</button>
         <button type="button" id="set-intentions-btn" class="hours-plan-btn">Set intentions</button>
+        <button type="button" id="hours-log-btn" class="hours-plan-btn hours-log-btn" title="Hours reported in the last 7 days">Log</button>
+        <button type="button" id="holiday-btn" class="hours-plan-btn hours-log-btn" title="Mark days off - repeats pause and the week's planned hours shrink">Holiday</button>
       </div>
     </div>
     </div>
   </header>
   <div class="columns" id="columns"></div>
-  <div class="legend">Click the dot to cycle status (todo → working on → done). Click a task to edit it (set High/Med/Low priority there — a red, amber, or blue left stripe marks High/Med/Low and higher-priority tasks rise to the top of each category), or a category name to rename. Drag tasks between categories, or drag the grip in a category header to reorder categories. Recurring tasks repeat each week with a fresh todo — uncheck "Repeats weekly" or use the delete dialog to stop. Random stays by default (even when empty) but can be deleted like any category; other empty categories drop off when the week rolls over. Hover a task for "Open notes" — a sheet for notes, bullets and a checklist whose circles cycle the same todo → working on → done. Top right, the pie splits your 40-hour week: "Add hours" logs time against a label, grey is whatever is still unallocated, and hours reset each week. "Set intentions" fixes the split you are aiming for — that carries over week to week, and the Plan tab shows it on its own. The ring counts done in blue and working-on in orange; beside it the category overview tracks each list. Ctrl+Z / Ctrl+Y to undo / redo.</div>
+  <div class="legend">Click the dot to cycle status (todo → working on → done). Click a task to edit it (set High/Med/Low priority there — a red, amber, or blue left stripe marks High/Med/Low and higher-priority tasks rise to the top of each category), or a category name to rename. Drag tasks between categories, or drag the grip in a category header to reorder categories. The repeat menu works like Google Calendar: daily, daily for a set number of days, weekly (on a day or any day), every weekday, monthly, yearly, or Custom (every N days/weeks/months/years, chosen weekdays, ending on a date or after N times). Press ▶ beside a time category to time it (or start one from "Add hours"); one timer runs at a time, and stopping it adds the time to that category. "Due today" shows only tasks whose deadline is today, plus overdue ones. "Holiday" marks days off: repeats skip them, and each weekday off takes 8h off the week's planned hours (a full week is 5 × 8h). Drag a task onto ◀ or ▶ to move it to the previous or next week, or use the week arrows in its edit box. Checklist items in a task's notes count as tasks of their own in every progress count. Each repeat is its own fresh todo, so every day of a daily task counts in the progress; a task with several copies in a week shows as one row (with done/total) that moves to the next day's copy at midnight. Set it back to "Does not repeat" or use the delete dialog to stop. "+ Add category" brings back any earlier category or makes a new one; deleting one asks whether to remove it from this week only, from empty weeks only, or from all weeks. Random stays by default but can be deleted like any category; other empty categories drop off when the week rolls over (and stay in the add list). When the last 4 weeks keep landing off your intentions, the Plan tab gets a dot and suggests a new split. Hover a task for "Open notes" — a sheet for free-flowing notes and checklists whose circles cycle the same todo → working on → done. Top right, the pie splits the hours you actually logged: "Add hours" logs time against a label and every slice is that label's share of the week's total, so the picture stays right whether the week ran long or short. A line under the total says when hours were last added, and hours reset each week. "Log" lists every amount you reported in the last 7 days, newest first and grouped by day. "Set intentions" fixes the split you are aiming for as percentages of your time — that carries over week to week, the Plan tab shows it on its own, and each live row compares its actual share against it. The ring counts done in blue and working-on in orange; beside it the category overview tracks each list. Ctrl+Z / Ctrl+Y to undo / redo.</div>
   <div class="toast" id="toast"></div>
   <div class="modal-overlay" id="recurring-delete-modal">
     <div class="modal">
@@ -1634,9 +1848,95 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="rr-modal">
+    <div class="modal rr-modal">
+      <div class="modal-title">Custom repeat</div>
+      <div class="rr-row">
+        <span class="rr-label">Repeat every</span>
+        <input type="number" id="rr-interval" min="1" step="1" value="1">
+        <select id="rr-freq">
+          <option value="day">day</option>
+          <option value="week">week</option>
+          <option value="month">month</option>
+          <option value="year">year</option>
+        </select>
+      </div>
+      <div class="rr-row" id="rr-week-row">
+        <span class="rr-label">Repeat on</span>
+        <div class="rr-days" id="rr-days"></div>
+        <span class="rr-hint">Pick no days to have it once in the week, without a set day.</span>
+      </div>
+      <div class="rr-row" id="rr-month-row">
+        <span class="rr-label">On</span>
+        <select id="rr-month-mode"></select>
+      </div>
+      <div class="rr-row">
+        <span class="rr-label">Starts</span>
+        <input type="date" id="rr-start">
+      </div>
+      <div class="rr-row rr-ends">
+        <span class="rr-label">Ends</span>
+        <label><input type="radio" name="rr-end" value="never" checked><span>Never</span></label>
+        <label><input type="radio" name="rr-end" value="on"><span>On</span><input type="date" id="rr-until"></label>
+        <label><input type="radio" name="rr-end" value="after"><span>After</span><input type="number" id="rr-count" min="1" step="1" value="10"> occurrences</label>
+      </div>
+      <div class="rr-summary" id="rr-summary"></div>
+      <div class="modal-actions rr-actions">
+        <button class="modal-btn-cancel" id="rr-cancel">Cancel</button>
+        <button class="modal-btn-primary" id="rr-done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="catpick-modal">
+    <div class="modal catpick-modal">
+      <div class="modal-title">Add category</div>
+      <div class="modal-body">Bring back one you have used before, or make a new one.</div>
+      <div class="modal-section-label">Earlier categories</div>
+      <div class="catpick-list" id="catpick-list"></div>
+      <div class="modal-section-label">New category</div>
+      <div class="catpick-new">
+        <input type="text" id="catpick-input" placeholder="Category name" autocomplete="off">
+        <button class="modal-btn-primary" id="catpick-create">Create</button>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn-cancel" id="catpick-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="catdel-modal">
+    <div class="modal">
+      <div class="modal-title">Delete category</div>
+      <div class="modal-body" id="catdel-body"></div>
+      <div class="modal-actions">
+        <button class="modal-btn-primary" id="catdel-this"></button>
+        <button class="modal-btn-primary" id="catdel-empty"></button>
+        <button class="modal-btn-primary" id="catdel-all"></button>
+        <button class="modal-btn-cancel" id="catdel-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="holiday-modal">
+    <div class="modal">
+      <div class="modal-title">Holiday</div>
+      <div class="modal-body">Days off: repeating tasks skip them, and the week's planned hours drop by 8h for each weekday off.</div>
+      <div class="holiday-list" id="holiday-list"></div>
+      <div class="rr-row">
+        <span class="rr-label">From – to</span>
+        <input type="date" id="holiday-from"> – <input type="date" id="holiday-to">
+      </div>
+      <div class="modal-actions rr-actions">
+        <button class="modal-btn-cancel" id="holiday-close">Close</button>
+        <button class="modal-btn-primary" id="holiday-add">Add holiday</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-overlay" id="hours-modal">
     <div class="modal">
-      <div class="modal-title">Add hours</div>
+      <div class="modal-title" id="hours-title">Add hours</div>
       <div class="hours-field">
         <label for="hours-label-input">Where did the time go?</label>
         <input type="text" id="hours-label-input" list="hours-label-list" placeholder="e.g. Content generation" autocomplete="off">
@@ -1660,7 +1960,19 @@
       <div class="hours-remaining" id="hours-remaining"></div>
       <div class="modal-actions">
         <button class="modal-btn-primary" id="hours-submit">Add hours</button>
+        <button class="modal-btn-primary" id="hours-start-timer">▶ Start a timer for this instead</button>
         <button class="modal-btn-cancel" id="hours-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="hours-log-modal">
+    <div class="modal hlog-modal">
+      <div class="modal-title">Hours log — last 7 days</div>
+      <div class="hours-remaining" id="hours-log-summary"></div>
+      <div class="hlog-list" id="hours-log-list"></div>
+      <div class="modal-actions">
+        <button class="modal-btn-cancel" id="hours-log-close">Close</button>
       </div>
     </div>
   </div>
@@ -1668,12 +1980,7 @@
   <div class="modal-overlay" id="intentions-modal">
     <div class="modal">
       <div class="modal-title">Set intentions</div>
-      <div class="modal-body">How you mean to split your week. This carries over to every week until you change it.</div>
-      <div class="intent-week">
-        <label for="intent-week-hours">A full week is</label>
-        <input type="number" id="intent-week-hours" min="1" max="168" step="0.5">
-        <span class="intent-week-unit">hours</span>
-      </div>
+      <div class="modal-body">How you mean to split your week, as percentages of your time. This carries over to every week until you change it.</div>
       <div class="intent-rows" id="intent-rows"></div>
       <button type="button" class="intent-add" id="intent-add">+ Add a slice</button>
       <div class="intent-summary" id="intent-summary"></div>
@@ -1698,10 +2005,9 @@
       </div>
       <div class="notes-foot">
         <button type="button" class="notes-tool" data-note-tool="text">Note</button>
-        <button type="button" class="notes-tool" data-note-tool="bullet">&bull; Bullet</button>
         <button type="button" class="notes-tool" data-note-tool="check">&#9744; Checklist</button>
         <span class="notes-progress" id="notes-progress"></span>
-        <span class="notes-hint">Enter starts a new line &middot; type &ldquo;- &rdquo; for a bullet or &ldquo;[] &rdquo; for a checkbox &middot; click a circle to cycle to&nbsp;do &rarr; doing &rarr; done</span>
+        <span class="notes-hint">A note just flows &mdash; Enter makes a new line inside it &middot; in a checklist, Enter starts the next item &middot; type &ldquo;[] &rdquo; in an empty note to turn it into a checklist &middot; click a circle to cycle to&nbsp;do &rarr; doing &rarr; done</span>
       </div>
     </div>
   </div>
@@ -1709,8 +2015,7 @@
 <script>
 const STORAGE_KEY = 'weekly-planner-v1';
 const STATUSES = ['todo', 'doing', 'done'];
-const NOTE_TYPES = ['text', 'bullet', 'check'];
-const DEFAULT_WEEK_HOURS = 40;
+const NOTE_TYPES = ['text', 'check'];
 const UNALLOCATED_COLOR = '#d9e2ec';
 
 /* Slice colours for the time pie - deliberately its own light palette,
@@ -1727,6 +2032,8 @@ const DEFAULT_CATEGORIES = ['Work', 'Personal', 'Errands', 'Random'];
 const PROTECTED_CATEGORY = 'Random';
 const MAX_UNDO = 50;
 const HISTORY_WEEKS = 4;
+const HOUR_LOG_DAYS = 7;
+const HOUR_LOG_KEEP_DAYS = 30;
 const FUTURE_WEEKS = 4;
 
 const PALETTE = [
@@ -1776,7 +2083,7 @@ function pickIcon(name) {
 }
 
 function createCategoryMeta(name, index) {
-  return { name, icon: pickIcon(name), colorIndex: index % PALETTE.length };
+  return { name, icon: pickIcon(name), colorIndex: index % PALETTE.length, active: true, hiddenWeeks: [] };
 }
 
 function getColor(cat) {
@@ -1800,11 +2107,42 @@ function defaultState() {
     lastRolloverWeek: null,
     stoppedRecurrences: [],
     skippedRecurrences: [],
+    recurrences: {},
+    holidays: [],
+    timer: null,
     randomRemoved: false,
     hours: {},
-    hourTargets: [],
-    weekHours: DEFAULT_WEEK_HOURS
+    hourLog: [],
+    hourTargets: []
   };
+}
+
+/* Notes are either a free-flowing block of text or a checklist item. Old notes
+   kept one entry per line and had a separate "bullet" type, so bullets become
+   "- " text and runs of plain lines collapse into a single block. */
+function normaliseNotes(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  raw.filter(l => l && typeof l === 'object').forEach(l => {
+    const text = typeof l.text === 'string' ? l.text : '';
+    if (l.type === 'check') {
+      out.push({
+        id: l.id || uid(),
+        type: 'check',
+        text,
+        status: STATUSES.includes(l.status) ? l.status : 'todo'
+      });
+      return;
+    }
+    const body = l.type === 'bullet' && text.trim() ? '- ' + text : text;
+    const prev = out[out.length - 1];
+    if (prev && prev.type === 'text') {
+      prev.text = prev.text ? prev.text + '\n' + body : body;
+    } else {
+      out.push({ id: l.id || uid(), type: 'text', text: body, status: 'todo' });
+    }
+  });
+  return out;
 }
 
 function loadState() {
@@ -1816,12 +2154,16 @@ function loadState() {
     parsed.stoppedRecurrences = parsed.stoppedRecurrences || [];
     parsed.skippedRecurrences = parsed.skippedRecurrences || [];
     parsed.randomRemoved = parsed.randomRemoved || false;
+    parsed.holidays = Array.isArray(parsed.holidays) ? parsed.holidays.filter(h => h && h.from && h.to) : [];
+    parsed.timer = parsed.timer && parsed.timer.label && Number(parsed.timer.startedAt) > 0
+      ? { label: parsed.timer.label, startedAt: Number(parsed.timer.startedAt) } : null;
 
     const cleanHourEntry = e => ({
       id: e.id || uid(),
       label: typeof e.label === 'string' ? e.label : '',
       hours: Math.round((Number(e.hours) || 0) * 100) / 100,
-      colorIndex: typeof e.colorIndex === 'number' ? e.colorIndex : 0
+      colorIndex: typeof e.colorIndex === 'number' ? e.colorIndex : 0,
+      updatedAt: Number(e.updatedAt) > 0 ? Number(e.updatedAt) : null
     });
 
     const hours = {};
@@ -1835,23 +2177,70 @@ function loadState() {
       });
     }
     parsed.hours = hours;
-    parsed.weekHours = Number(parsed.weekHours) > 0 ? Number(parsed.weekHours) : DEFAULT_WEEK_HOURS;
+    /* One entry per "add hours" (or cleared slice), so the last 7 days can be
+       read back. Only a month is kept - the weekly totals live in hours. */
+    const logCutoff = Date.now() - HOUR_LOG_KEEP_DAYS * 86400000;
+    parsed.hourLog = Array.isArray(parsed.hourLog)
+      ? parsed.hourLog
+          .filter(e => e && typeof e === 'object' && Number(e.at) >= logCutoff)
+          .map(e => ({
+            id: e.id || uid(),
+            at: Number(e.at),
+            weekId: typeof e.weekId === 'string' ? e.weekId : '',
+            label: typeof e.label === 'string' ? e.label : '',
+            hours: Math.round((Number(e.hours) || 0) * 100) / 100,
+            cleared: !!e.cleared
+          }))
+          .filter(e => e.label.trim() && e.hours)
+      : [];
+    /* Intentions are percentages of the week. Plans saved back when they were
+       absolute hours are converted once, against whatever week total was set
+       then, and weekHours is retired with them. */
+    const legacyWeek = Number(parsed.weekHours) > 0 ? Number(parsed.weekHours) : 40;
     parsed.hourTargets = Array.isArray(parsed.hourTargets)
       ? parsed.hourTargets
           .filter(e => e && typeof e === 'object')
-          .map(cleanHourEntry)
-          .filter(e => e.label.trim() && e.hours > 0)
+          .map(e => ({
+            id: e.id || uid(),
+            label: typeof e.label === 'string' ? e.label : '',
+            percent: typeof e.percent === 'number'
+              ? clampPercent(e.percent)
+              : clampPercent(((Number(e.hours) || 0) / legacyWeek) * 100),
+            colorIndex: typeof e.colorIndex === 'number' ? e.colorIndex : 0
+          }))
+          .filter(e => e.label.trim() && e.percent > 0)
       : [];
+    delete parsed.weekHours;
 
     parsed.tasks.forEach(t => {
-      t.notes = Array.isArray(t.notes)
-        ? t.notes.filter(l => l && typeof l === 'object').map(l => ({
-            id: l.id || uid(),
-            type: NOTE_TYPES.includes(l.type) ? l.type : 'text',
-            text: typeof l.text === 'string' ? l.text : '',
-            status: STATUSES.includes(l.status) ? l.status : 'todo'
-          }))
-        : [];
+      t.notes = normaliseNotes(t.notes);
+    });
+    /* Repeats used to be weekly only, copied from the latest task. They become
+       series with a rule; stopped ones keep a rule that has ended. */
+    if (!parsed.recurrences || typeof parsed.recurrences !== 'object') {
+      parsed.recurrences = {};
+      const stopped = new Set(parsed.stoppedRecurrences || []);
+      const groups = {};
+      parsed.tasks.forEach(t => {
+        if (t.recurrenceId) (groups[t.recurrenceId] = groups[t.recurrenceId] || []).push(t);
+      });
+      Object.entries(groups).forEach(([rid, list]) => {
+        list.sort((a, b) => compareWeeks(a.weekId, b.weekId));
+        const first = list[0];
+        const latest = list[list.length - 1];
+        const rule = { freq: 'week', interval: 1, days: [], start: mondayOf(first.weekId), ends: { type: 'never' } };
+        if (stopped.has(rid) || latest.recurrence !== 'weekly') {
+          rule.ends = { type: 'on', date: addDays(mondayOf(latest.weekId), 6) };
+        }
+        parsed.recurrences[rid] = {
+          title: latest.title, category: latest.category, priority: latest.priority || null,
+          rule: normaliseRule(rule)
+        };
+      });
+    }
+    parsed.tasks.forEach(t => {
+      if (t.recurrenceId && !t.occurrence) t.occurrence = t.weekId;
+      delete t.recurrence;
     });
     if (!parsed.categories || !parsed.categories.length) {
       parsed.categories = DEFAULT_CATEGORIES.map((n, i) => createCategoryMeta(n, i));
@@ -1861,7 +2250,9 @@ function loadState() {
       parsed.categories = parsed.categories.map((c, i) => ({
         name: c.name,
         icon: c.icon || pickIcon(c.name),
-        colorIndex: typeof c.colorIndex === 'number' ? c.colorIndex : i % PALETTE.length
+        colorIndex: typeof c.colorIndex === 'number' ? c.colorIndex : i % PALETTE.length,
+        active: c.active !== false,
+        hiddenWeeks: Array.isArray(c.hiddenWeeks) ? c.hiddenWeeks : []
       }));
     }
     return parsed;
@@ -1989,6 +2380,25 @@ function todayStr() {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 
+/* Compact deadline tag: a two-letter weekday within a week either side of
+   today (colour says today / overdue), otherwise day/month. */
+function formatDeadlineShort(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diffDays = Math.round((date - today) / 86400000);
+  if (Math.abs(diffDays) <= 6) return ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'][date.getDay()];
+  return `${d}/${m}`;
+}
+
+function formatDeadlineFull(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const full = new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  const rel = formatDeadline(dateStr);
+  return /\d/.test(rel) ? full : `${rel} · ${full}`;
+}
+
 function formatDeadline(dateStr) {
   const [y, m, d] = dateStr.split('-').map(Number);
   const date = new Date(y, m - 1, d);
@@ -2042,52 +2452,270 @@ function confetti(x, y, opts = {}) {
 }
 
 
-function skipKey(recurrenceId, weekId) {
-  return `${recurrenceId}|${weekId}`;
+/* ---------------- Repeats ----------------
+   A repeating task is a series in state.recurrences: { title, category,
+   priority, rule }. Each task made from it carries recurrenceId and an
+   occurrence key - a date (YYYY-MM-DD) when the rule falls on days, or a
+   week id (YYYY-Www) for "once that week, any day". The rule works like
+   Google Calendar's: every N days/weeks/months/years, chosen weekdays,
+   monthly by date or by "third Tuesday", ending never / on a date / after
+   N times. */
+
+const WEEKDAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const WEEKDAY_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const ORDINALS = ['first', 'second', 'third', 'fourth', 'last'];
+
+function pad2(n) { return String(n).padStart(2, '0'); }
+function dateStr(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+function parseDate(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function addDays(s, n) { const d = parseDate(s); d.setDate(d.getDate() + n); return dateStr(d); }
+function weekdayIdx(s) { return (parseDate(s).getDay() + 6) % 7; }
+function isWeekKey(k) { return /-W\d+$/.test(k); }
+function weekOfDate(s) { return getISOWeek(parseDate(s)); }
+function mondayOf(weekId) {
+  const { start } = getWeekDates(weekId);
+  return `${start.getUTCFullYear()}-${pad2(start.getUTCMonth() + 1)}-${pad2(start.getUTCDate())}`;
+}
+function occDate(key) { return isWeekKey(key) ? mondayOf(key) : key; }
+function occWeek(key) { return isWeekKey(key) ? key : weekOfDate(key); }
+function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+
+function normaliseRule(r) {
+  const freq = ['day', 'week', 'month', 'year'].includes(r && r.freq) ? r.freq : 'week';
+  const ends = (r && r.ends) || {};
+  return {
+    freq,
+    interval: Math.max(1, Math.floor(Number(r && r.interval) || 1)),
+    days: freq === 'week' && Array.isArray(r.days)
+      ? [...new Set(r.days.map(Number).filter(d => d >= 0 && d <= 6))].sort((a, b) => a - b)
+      : [],
+    monthMode: freq === 'month' && ['day', 'nth', 'last'].includes(r.monthMode) ? r.monthMode : 'day',
+    start: r && /^\d{4}-\d{2}-\d{2}$/.test(r.start) ? r.start : todayStr(),
+    ends: ends.type === 'on' && ends.date
+      ? { type: 'on', date: ends.date }
+      : ends.type === 'after'
+        ? { type: 'after', count: Math.max(1, Math.floor(Number(ends.count) || 1)) }
+        : { type: 'never' }
+  };
+}
+
+function sameRule(a, b) {
+  return JSON.stringify(normaliseRule(a)) === JSON.stringify(normaliseRule(b));
+}
+
+/* Every occurrence key from the rule's start up to `until` (a date), in order. */
+function ruleOccurrences(rawRule, until) {
+  const rule = normaliseRule(rawRule);
+  const out = [];
+  const n = rule.interval;
+  const maxCount = rule.ends.type === 'after' ? rule.ends.count : Infinity;
+  const stopAt = rule.ends.type === 'on' && rule.ends.date < until ? rule.ends.date : until;
+  const start = parseDate(rule.start);
+  const LIMIT = 4000;
+  const full = () => out.length >= maxCount;
+
+  if (rule.freq === 'day') {
+    for (let k = 0; k < LIMIT && !full(); k++) {
+      const s = addDays(rule.start, k * n);
+      if (s > stopAt) break;
+      out.push(s);
+    }
+  } else if (rule.freq === 'week') {
+    const firstMonday = mondayOf(weekOfDate(rule.start));
+    outer:
+    for (let k = 0; k < LIMIT; k++) {
+      const mon = addDays(firstMonday, k * 7 * n);
+      if (mon > stopAt) break;
+      if (!rule.days.length) {
+        out.push(weekOfDate(mon));
+        if (full()) break;
+        continue;
+      }
+      for (const d of rule.days) {
+        const s = addDays(mon, d);
+        if (s < rule.start) continue;
+        if (s > stopAt) break outer;
+        out.push(s);
+        if (full()) break outer;
+      }
+    }
+  } else if (rule.freq === 'month') {
+    const dom = start.getDate();
+    const wd = weekdayIdx(rule.start);
+    const nth = Math.ceil(dom / 7);
+    for (let k = 0; k < LIMIT && !full(); k++) {
+      const total = start.getMonth() + k * n;
+      const y = start.getFullYear() + Math.floor(total / 12);
+      const m = total % 12;
+      if (dateStr(new Date(y, m, 1)) > stopAt) break;
+      let day = null;
+      if (rule.monthMode === 'day') {
+        if (dom <= daysInMonth(y, m)) day = dom;
+      } else {
+        const firstWd = (new Date(y, m, 1).getDay() + 6) % 7;
+        const first = 1 + ((wd - firstWd + 7) % 7);
+        if (rule.monthMode === 'last') {
+          day = first;
+          while (day + 7 <= daysInMonth(y, m)) day += 7;
+        } else {
+          const cand = first + (nth - 1) * 7;
+          if (cand <= daysInMonth(y, m)) day = cand;
+        }
+      }
+      if (day === null) continue;
+      const s = dateStr(new Date(y, m, day));
+      if (s < rule.start) continue;
+      if (s > stopAt) break;
+      out.push(s);
+    }
+  } else {
+    const m = start.getMonth();
+    const dom = start.getDate();
+    for (let k = 0; k < LIMIT && !full(); k++) {
+      const y = start.getFullYear() + k * n;
+      if (dateStr(new Date(y, m, 1)) > stopAt) break;
+      if (dom > daysInMonth(y, m)) continue;
+      const s = dateStr(new Date(y, m, dom));
+      if (s > stopAt) break;
+      out.push(s);
+    }
+  }
+  return out;
+}
+
+function fmtShortDate(s) {
+  return parseDate(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+function summarizeRule(raw) {
+  const r = normaliseRule(raw);
+  const unit = { day: 'day', week: 'week', month: 'month', year: 'year' }[r.freq];
+  let txt;
+  if (r.freq === 'week' && r.interval === 1 && r.days.join() === '0,1,2,3,4') txt = 'Every weekday (Mon–Fri)';
+  else if (r.interval === 1) txt = { day: 'Daily', week: 'Weekly', month: 'Monthly', year: 'Annually' }[r.freq];
+  else txt = `Every ${r.interval} ${unit}s`;
+  if (r.freq === 'week' && r.days.join() !== '0,1,2,3,4') {
+    txt += r.days.length ? ` on ${r.days.map(d => WEEKDAY_SHORT[d]).join(', ')}` : ' (any day)';
+  } else if (r.freq === 'week' && r.interval > 1) {
+    txt += ' on Mon–Fri';
+  }
+  if (r.freq === 'month') {
+    const dom = parseDate(r.start).getDate();
+    const wd = WEEKDAY_LONG[weekdayIdx(r.start)];
+    txt += r.monthMode === 'day' ? ` on day ${dom}`
+      : r.monthMode === 'last' ? ` on the last ${wd}`
+      : ` on the ${ORDINALS[Math.ceil(dom / 7) - 1]} ${wd}`;
+  }
+  if (r.freq === 'year') txt += ` on ${fmtShortDate(r.start)}`;
+  if (r.ends.type === 'on') txt += `, until ${fmtShortDate(r.ends.date)}`;
+  if (r.ends.type === 'after') txt += `, ${r.ends.count} time${r.ends.count === 1 ? '' : 's'}`;
+  return txt;
+}
+
+/* The occurrence a task stands for under a rule. */
+function occurrenceKeyFor(task, rule) {
+  const r = normaliseRule(rule);
+  if (r.freq === 'week' && !r.days.length) return task.weekId;
+  return task.deadline || r.start;
+}
+
+function skipKey(recurrenceId, key) {
+  return `${recurrenceId}|${key}`;
 }
 
 function ensureRecurringInstances(currentWeek) {
-  const stopped = new Set(state.stoppedRecurrences || []);
+  const recs = state.recurrences || {};
   const skipped = new Set(state.skippedRecurrences || []);
-  const latestByRecurrence = new Map();
-  const weeksByRecurrence = new Map();
+  let lastWeek = shiftWeek(currentWeek, FUTURE_WEEKS);
+  if (viewWeekId && compareWeeks(viewWeekId, lastWeek) > 0) lastWeek = viewWeekId;
+  const until = addDays(mondayOf(lastWeek), 6);
+  const from = mondayOf(currentWeek);
+  const filled = new Map();
   for (const t of state.tasks) {
-    if (!t.recurrenceId || stopped.has(t.recurrenceId)) continue;
-    if (!weeksByRecurrence.has(t.recurrenceId)) weeksByRecurrence.set(t.recurrenceId, new Set());
-    weeksByRecurrence.get(t.recurrenceId).add(t.weekId);
-    const existing = latestByRecurrence.get(t.recurrenceId);
-    if (!existing || compareWeeks(t.weekId, existing.weekId) > 0) {
-      latestByRecurrence.set(t.recurrenceId, t);
-    }
+    if (!t.recurrenceId) continue;
+    if (!filled.has(t.recurrenceId)) filled.set(t.recurrenceId, new Set());
+    filled.get(t.recurrenceId).add(t.occurrence || t.weekId);
   }
-  const targetWeeks = [currentWeek];
-  for (let i = 1; i <= FUTURE_WEEKS; i++) targetWeeks.push(shiftWeek(currentWeek, i));
-
   let added = 0;
-  for (const latest of latestByRecurrence.values()) {
-    if (latest.recurrence !== 'weekly') continue;
-    const filled = weeksByRecurrence.get(latest.recurrenceId);
-    for (const week of targetWeeks) {
-      if (filled.has(week)) continue;
-      if (skipped.has(skipKey(latest.recurrenceId, week))) continue;
+  for (const [rid, rec] of Object.entries(recs)) {
+    const have = filled.get(rid) || new Set();
+    for (const key of ruleOccurrences(rec.rule, until)) {
+      if (occDate(key) < from && occWeek(key) !== currentWeek) continue;
+      if (have.has(key) || skipped.has(skipKey(rid, key))) continue;
+      if (isHolidayOcc(key)) continue;
       state.tasks.push({
         id: uid(),
-        weekId: week,
-        category: latest.category,
-        title: latest.title,
+        weekId: occWeek(key),
+        category: rec.category,
+        title: rec.title,
         status: 'todo',
         createdAt: new Date().toISOString(),
-        deadline: null,
+        deadline: isWeekKey(key) ? null : key,
         rolledOver: false,
-        priority: latest.priority || null,
-        recurrence: 'weekly',
-        recurrenceId: latest.recurrenceId
+        priority: rec.priority || null,
+        recurrenceId: rid,
+        occurrence: key
       });
-      filled.add(week);
+      have.add(key);
       added++;
     }
   }
   return added;
+}
+
+/* Start a series from a task: the task itself is its first occurrence. */
+function startSeries(task, rule) {
+  const r = normaliseRule(rule);
+  if (r.freq !== 'week' || r.days.length) {
+    if (!task.deadline) task.deadline = r.start;
+  }
+  const rid = uid();
+  state.recurrences = state.recurrences || {};
+  state.recurrences[rid] = { title: task.title, category: task.category, priority: task.priority || null, rule: r };
+  task.recurrenceId = rid;
+  task.occurrence = occurrenceKeyFor(task, r);
+}
+
+/* End a series just before `fromKey`, removing every instance from there on
+   (except keepTaskId). */
+function endSeriesFrom(rid, fromKey, keepTaskId) {
+  const rec = state.recurrences && state.recurrences[rid];
+  const cut = occDate(fromKey);
+  if (rec) rec.rule = normaliseRule({ ...rec.rule, ends: { type: 'on', date: addDays(cut, -1) } });
+  state.tasks = state.tasks.filter(t =>
+    t.id === keepTaskId || t.recurrenceId !== rid || occDate(t.occurrence || t.weekId) < cut
+  );
+  if (rec && rec.rule.ends.date < rec.rule.start && !state.tasks.some(t => t.recurrenceId === rid)) {
+    delete state.recurrences[rid];
+  }
+}
+
+/* Move a task by whole weeks. A deadline moves with it; a repeat copy leaves
+   its series (and its old slot is skipped so it isn't made again). */
+function moveTaskWeeks(id, delta) {
+  const task = state.tasks.find(t => t.id === id);
+  if (!task || !delta) return;
+  if (task.recurrenceId) {
+    skipOccurrence(task);
+    task.recurrenceId = null;
+    task.occurrence = null;
+  }
+  task.weekId = shiftWeek(task.weekId, delta);
+  if (task.deadline) task.deadline = addDays(task.deadline, delta * 7);
+  task.rolledOver = false;
+  /* Make sure its category shows in the week it lands in. */
+  const meta = state.categories.find(c => c.name === task.category);
+  if (meta) meta.hiddenWeeks = (meta.hiddenWeeks || []).filter(w => w !== task.weekId);
+  saveState();
+  render();
+  showToast(`Moved "${task.title}" to week ${task.weekId.split('-W')[1]}`);
+}
+
+function skipOccurrence(task) {
+  if (!task.recurrenceId) return;
+  state.skippedRecurrences = state.skippedRecurrences || [];
+  const key = skipKey(task.recurrenceId, task.occurrence || task.weekId);
+  if (!state.skippedRecurrences.includes(key)) state.skippedRecurrences.push(key);
 }
 
 function pruneOldWeeks(currentWeek) {
@@ -2095,8 +2723,11 @@ function pruneOldWeeks(currentWeek) {
   const before = state.tasks.length;
   state.tasks = state.tasks.filter(t => compareWeeks(t.weekId, cutoff) >= 0);
   state.skippedRecurrences = (state.skippedRecurrences || []).filter(key => {
-    const week = key.split('|')[1];
-    return week && compareWeeks(week, cutoff) >= 0;
+    const occ = key.split('|')[1];
+    return occ && compareWeeks(occWeek(occ), cutoff) >= 0;
+  });
+  state.categories.forEach(c => {
+    if (c.hiddenWeeks) c.hiddenWeeks = c.hiddenWeeks.filter(w => compareWeeks(w, cutoff) >= 0);
   });
   if (state.hours) {
     Object.keys(state.hours).forEach(week => {
@@ -2104,17 +2735,6 @@ function pruneOldWeeks(currentWeek) {
     });
   }
   return before - state.tasks.length;
-}
-
-function stopRecurrence(task) {
-  if (!task.recurrenceId) return;
-  state.stoppedRecurrences = state.stoppedRecurrences || [];
-  if (!state.stoppedRecurrences.includes(task.recurrenceId)) {
-    state.stoppedRecurrences.push(task.recurrenceId);
-  }
-  state.tasks = state.tasks.filter(t =>
-    t.recurrenceId !== task.recurrenceId || compareWeeks(t.weekId, task.weekId) < 0
-  );
 }
 
 function rolloverIfNeeded() {
@@ -2128,7 +2748,7 @@ function rolloverIfNeeded() {
   }
   let count = 0;
   state.tasks.forEach(t => {
-    if (t.recurrence === 'weekly') return;
+    if (t.recurrenceId) return;
     if (t.status !== 'done' && compareWeeks(t.weekId, currentWeek) < 0) {
       t.weekId = currentWeek;
       t.rolledOver = true;
@@ -2137,8 +2757,11 @@ function rolloverIfNeeded() {
   });
   ensureRecurringInstances(currentWeek);
   pruneOldWeeks(currentWeek);
+  /* Empty categories drop off, but are remembered so they can be picked again. */
   const usedCats = new Set(state.tasks.map(t => t.category));
-  state.categories = state.categories.filter(c => c.name === PROTECTED_CATEGORY || usedCats.has(c.name));
+  state.categories.forEach(c => {
+    if (c.name !== PROTECTED_CATEGORY && !usedCats.has(c.name)) c.active = false;
+  });
   ensureRandomCategory();
   state.lastRolloverWeek = currentWeek;
   saveStateNoUndo();
@@ -2155,30 +2778,499 @@ function showToast(msg) {
 
 function showRecurringDeleteModal(task) {
   const overlay = document.getElementById('recurring-delete-modal');
-  document.getElementById('recurring-delete-body').textContent = `"${task.title}" repeats weekly. What would you like to delete?`;
+  const rec = state.recurrences && state.recurrences[task.recurrenceId];
+  document.getElementById('recurring-delete-body').textContent =
+    `"${task.title}" repeats${rec ? ' (' + summarizeRule(rec.rule).toLowerCase() + ')' : ''}. What would you like to delete?`;
   overlay.classList.add('show');
   const close = () => overlay.classList.remove('show');
   document.getElementById('modal-delete-this').onclick = () => {
     close();
     state.tasks = state.tasks.filter(t => t.id !== task.id);
-    if (task.recurrenceId) {
-      state.skippedRecurrences = state.skippedRecurrences || [];
-      const key = skipKey(task.recurrenceId, task.weekId);
-      if (!state.skippedRecurrences.includes(key)) {
-        state.skippedRecurrences.push(key);
-      }
-    }
+    skipOccurrence(task);
     saveState();
     render();
   };
   document.getElementById('modal-delete-all').onclick = () => {
     close();
-    stopRecurrence(task);
+    endSeriesFrom(task.recurrenceId, task.occurrence || task.weekId, null);
     saveState();
     render();
   };
   document.getElementById('modal-cancel').onclick = close;
   overlay.onclick = e => { if (e.target === overlay) close(); };
+}
+
+/* ---------------- Repeat picker ---------------- */
+
+/* Drafts survive re-renders: key -> { value, custom } where value is a preset
+   id, 'none', or 'custom' (then custom holds the rule). */
+const repeatDrafts = {};
+
+function presetRule(id, base) {
+  const wd = weekdayIdx(base);
+  const nth = Math.ceil(parseDate(base).getDate() / 7);
+  switch (id) {
+    case 'daily': return normaliseRule({ freq: 'day', start: base });
+    case 'week-any': return normaliseRule({ freq: 'week', days: [], start: base });
+    case 'weekly': return normaliseRule({ freq: 'week', days: [wd], start: base });
+    case 'weekdays': return normaliseRule({ freq: 'week', days: [0, 1, 2, 3, 4], start: base });
+    case 'month-nth': return normaliseRule({ freq: 'month', monthMode: nth === 5 ? 'last' : 'nth', start: base });
+    case 'month-day': return normaliseRule({ freq: 'month', monthMode: 'day', start: base });
+    case 'yearly': return normaliseRule({ freq: 'year', start: base });
+    default: return null;
+  }
+}
+
+function presetLabels(base) {
+  const wd = WEEKDAY_LONG[weekdayIdx(base)];
+  const dom = parseDate(base).getDate();
+  const nth = Math.ceil(dom / 7);
+  return [
+    ['none', 'Does not repeat'],
+    ['daily', 'Daily'],
+    ['week-any', 'Every week (any day)'],
+    ['weekly', `Weekly on ${wd}`],
+    ['weekdays', 'Every weekday (Mon–Fri)'],
+    ['month-nth', `Monthly on the ${ORDINALS[Math.min(nth, 5) - 1]} ${wd}`],
+    ['month-day', `Monthly on day ${dom}`],
+    ['yearly', `Annually on ${fmtShortDate(base)}`]
+  ];
+}
+
+function matchPreset(rule, base) {
+  for (const [id] of presetLabels(base)) {
+    const p = presetRule(id, base);
+    if (p && sameRule(p, rule)) return id;
+  }
+  return null;
+}
+
+/* The date presets are built around: the deadline if one is set, else today in
+   the current week, else that week's Monday. */
+function repeatBaseDate(deadline) {
+  if (deadline) return deadline;
+  if (viewWeekId === getISOWeek(new Date())) return todayStr();
+  return mondayOf(viewWeekId);
+}
+
+function repeatSelectHTML(key, base) {
+  const draft = repeatDrafts[key] || { value: 'none' };
+  const opts = presetLabels(base).map(([id, label]) =>
+    `<option value="${id}"${draft.value === id ? ' selected' : ''}>${escapeHtml(label)}</option>`);
+  if (draft.value === 'custom' && draft.custom) {
+    opts.push(`<option value="custom" selected>${escapeHtml(summarizeRule(draft.custom))}</option>`);
+  }
+  opts.push(`<option value="daily-n">Daily for a set number of days…</option>`);
+  opts.push(`<option value="custom-open">Custom…</option>`);
+  return `<label class="repeat-wrap" title="Repeat">${ICONS.repeat}<select class="repeat-select${draft.value !== 'none' ? ' on' : ''}" data-repeat-key="${escapeHtml(key)}">${opts.join('')}</select></label>`;
+}
+
+function readRepeatRule(key, base) {
+  const draft = repeatDrafts[key];
+  if (!draft || draft.value === 'none') return null;
+  if (draft.value === 'custom') return draft.custom ? normaliseRule(draft.custom) : null;
+  return presetRule(draft.value, base);
+}
+
+function refreshRepeatSelect(sel, base) {
+  const key = sel.dataset.repeatKey;
+  const wrap = sel.closest('.repeat-wrap');
+  wrap.outerHTML = repeatSelectHTML(key, base);
+  bindRepeatSelects();
+}
+
+let rrCallback = null;
+let rrState = null;
+let rrDays = [];
+
+function openCustomRepeat(initial, onDone) {
+  rrState = normaliseRule(initial);
+  rrCallback = onDone;
+  document.getElementById('rr-interval').value = rrState.interval;
+  document.getElementById('rr-freq').value = rrState.freq;
+  document.getElementById('rr-start').value = rrState.start;
+  document.getElementById('rr-until').value = rrState.ends.type === 'on' ? rrState.ends.date : addDays(rrState.start, 90);
+  document.getElementById('rr-count').value = rrState.ends.type === 'after' ? rrState.ends.count : 10;
+  document.querySelectorAll('input[name="rr-end"]').forEach(r => { r.checked = r.value === rrState.ends.type; });
+  rrDays = rrState.freq === 'week' ? rrState.days.slice() : [weekdayIdx(rrState.start)];
+  renderCustomRepeat();
+  document.getElementById('rr-modal').classList.add('show');
+}
+
+function readCustomRepeat() {
+  const endType = (document.querySelector('input[name="rr-end"]:checked') || {}).value || 'never';
+  rrState = normaliseRule({
+    freq: document.getElementById('rr-freq').value,
+    interval: document.getElementById('rr-interval').value,
+    days: rrDays,
+    monthMode: document.getElementById('rr-month-mode').value || rrState.monthMode,
+    start: document.getElementById('rr-start').value || rrState.start,
+    ends: { type: endType, date: document.getElementById('rr-until').value, count: document.getElementById('rr-count').value }
+  });
+}
+
+function renderCustomRepeat() {
+  const days = rrDays;
+  document.getElementById('rr-days').innerHTML = WEEKDAY_SHORT.map((d, i) =>
+    `<button type="button" class="rr-day${days.includes(i) ? ' on' : ''}" data-rr-day="${i}" title="${WEEKDAY_LONG[i]}">${d[0]}</button>`).join('');
+  document.querySelectorAll('[data-rr-day]').forEach(b => {
+    b.onclick = () => {
+      const i = Number(b.dataset.rrDay);
+      const set = new Set(rrDays);
+      set.has(i) ? set.delete(i) : set.add(i);
+      rrDays = [...set];
+      readCustomRepeat();
+      renderCustomRepeat();
+    };
+  });
+  const s = rrState.start;
+  const dom = parseDate(s).getDate();
+  const wd = WEEKDAY_LONG[weekdayIdx(s)];
+  const nth = Math.ceil(dom / 7);
+  const mm = document.getElementById('rr-month-mode');
+  mm.innerHTML = [
+    `<option value="day">Monthly on day ${dom}</option>`,
+    nth < 5 ? `<option value="nth">Monthly on the ${ORDINALS[nth - 1]} ${wd}</option>` : '',
+    nth >= 4 ? `<option value="last">Monthly on the last ${wd}</option>` : ''
+  ].join('');
+  mm.value = [...mm.options].some(o => o.value === rrState.monthMode) ? rrState.monthMode : 'day';
+  document.getElementById('rr-week-row').style.display = rrState.freq === 'week' ? '' : 'none';
+  document.getElementById('rr-month-row').style.display = rrState.freq === 'month' ? '' : 'none';
+  const endType = rrState.ends.type;
+  document.getElementById('rr-until').disabled = endType !== 'on';
+  document.getElementById('rr-count').disabled = endType !== 'after';
+  document.getElementById('rr-summary').textContent = summarizeRule(rrState);
+}
+
+function closeCustomRepeat(ok) {
+  document.getElementById('rr-modal').classList.remove('show');
+  const cb = rrCallback;
+  rrCallback = null;
+  if (cb) cb(ok ? (readCustomRepeat(), rrState) : null);
+}
+
+function bindRepeatSelects() {
+  document.querySelectorAll('.repeat-select').forEach(sel => {
+    if (sel._bound) return;
+    sel._bound = true;
+    sel.addEventListener('click', e => e.stopPropagation());
+    sel.addEventListener('keydown', e => e.stopPropagation());
+    sel.dataset.prev = sel.value;
+    sel.addEventListener('change', () => {
+      const key = sel.dataset.repeatKey;
+      const base = baseDateForRepeatKey(key);
+      if (sel.value === 'custom-open' || sel.value === 'daily-n') {
+        const draft = repeatDrafts[key];
+        const initial = sel.value === 'daily-n'
+          ? normaliseRule({ freq: 'day', start: base, ends: { type: 'after', count: 7 } })
+          : draft && draft.value === 'custom' && draft.custom ? draft.custom
+          : (draft && presetRule(draft.value, base)) || normaliseRule({ freq: 'week', days: [weekdayIdx(base)], start: base });
+        openCustomRepeat(initial, rule => {
+          if (rule) repeatDrafts[key] = { value: 'custom', custom: rule };
+          refreshRepeatSelect(sel, base);
+        });
+        return;
+      }
+      repeatDrafts[key] = sel.value === 'custom' ? repeatDrafts[key] : { value: sel.value };
+      sel.classList.toggle('on', sel.value !== 'none');
+    });
+  });
+}
+
+function baseDateForRepeatKey(key) {
+  if (key.startsWith('add:')) {
+    const cat = key.slice(4);
+    const d = document.querySelector(`.add-task-date[data-add-cat-date="${CSS.escape(cat)}"]`);
+    return repeatBaseDate(d && d.value);
+  }
+  const id = key.slice(5);
+  const editEl = document.querySelector(`[data-edit-id="${CSS.escape(id)}"]`);
+  const d = editEl && editEl.querySelector('.edit-deadline');
+  const task = state.tasks.find(t => t.id === id);
+  const rec = task && task.recurrenceId && state.recurrences && state.recurrences[task.recurrenceId];
+  if (rec && !(d && d.value && d.value !== task.deadline)) return rec.rule.start;
+  return d && d.value ? d.value : mondayOf(task ? task.weekId : viewWeekId);
+}
+
+/* ---------------- Category visibility ----------------
+   Categories are remembered forever (so they can be picked again) and shown
+   per week: always where the week has tasks in them, otherwise only while
+   active and not hidden for that week. */
+
+function categoryShownIn(cat, weekId, weekTasks) {
+  if (weekTasks.some(t => t.category === cat.name)) return true;
+  if (cat.active === false) return false;
+  return !(cat.hiddenWeeks || []).includes(weekId);
+}
+
+function visibleCategories(weekId) {
+  const weekTasks = state.tasks.filter(t => t.weekId === weekId);
+  return state.categories.filter(c => categoryShownIn(c, weekId, weekTasks));
+}
+
+function openCategoryPicker() {
+  const overlay = document.getElementById('catpick-modal');
+  const shown = new Set(visibleCategories(viewWeekId).map(c => c.name));
+  const old = state.categories.filter(c => !shown.has(c.name));
+  const list = document.getElementById('catpick-list');
+  list.innerHTML = old.length
+    ? old.map(c => `<button type="button" class="catpick-chip" data-pick-cat="${escapeHtml(c.name)}" style="--chip:${getColor(c).primary}">${ICONS[c.icon] || ICONS.sparkle}${escapeHtml(c.name)}</button>`).join('')
+    : '<span class="catpick-empty">None yet — every category you have is already on this week.</span>';
+  const input = document.getElementById('catpick-input');
+  input.value = '';
+  overlay.classList.add('show');
+  const close = () => overlay.classList.remove('show');
+  const add = name => {
+    const trimmed = (name || '').trim();
+    if (!trimmed) return;
+    let meta = state.categories.find(c => c.name.toLowerCase() === trimmed.toLowerCase());
+    if (meta && shown.has(meta.name)) { showToast('That category is already on this week'); return; }
+    if (meta) {
+      state.categories = state.categories.filter(c => c !== meta);
+      state.categories.push(meta);
+    } else {
+      meta = createCategoryMeta(trimmed, state.categories.length);
+      state.categories.push(meta);
+    }
+    meta.active = true;
+    meta.hiddenWeeks = (meta.hiddenWeeks || []).filter(w => w !== viewWeekId);
+    if (meta.name === PROTECTED_CATEGORY) state.randomRemoved = false;
+    close();
+    saveState();
+    render();
+  };
+  list.querySelectorAll('[data-pick-cat]').forEach(b => { b.onclick = () => add(b.dataset.pickCat); });
+  document.getElementById('catpick-create').onclick = () => add(input.value);
+  input.onkeydown = e => {
+    if (e.key === 'Enter') { e.preventDefault(); add(input.value); }
+    else if (e.key === 'Escape') close();
+  };
+  document.getElementById('catpick-cancel').onclick = close;
+  overlay.onclick = e => { if (e.target === overlay) close(); };
+  setTimeout(() => input.focus(), 30);
+}
+
+function openCategoryDelete(catName) {
+  const overlay = document.getElementById('catdel-modal');
+  const meta = state.categories.find(c => c.name === catName);
+  if (!meta) return;
+  const weekTasks = state.tasks.filter(t => t.category === catName && t.weekId === viewWeekId);
+  const allTasks = state.tasks.filter(t => t.category === catName);
+  const weekNum = viewWeekId.split('-W')[1];
+  const plural = n => `${n} task${n === 1 ? '' : 's'}`;
+  document.getElementById('catdel-body').textContent = `Where should "${catName}" go?`;
+  document.getElementById('catdel-this').innerHTML =
+    `Only this week<small>Removes it from week ${weekNum}${weekTasks.length ? ` with its ${plural(weekTasks.length)} there` : ''}; other weeks keep it.</small>`;
+  document.getElementById('catdel-empty').innerHTML =
+    `Only from empty weeks<small>Hides it wherever it has no tasks; weeks with tasks keep it. No tasks are deleted.</small>`;
+  document.getElementById('catdel-all').innerHTML =
+    `From all weeks<small>Removes it everywhere${allTasks.length ? `, with all ${plural(allTasks.length)}` : ''}, and stops its repeats.</small>`;
+  overlay.classList.add('show');
+  const close = () => overlay.classList.remove('show');
+  const done = () => { close(); saveState(); render(); };
+
+  document.getElementById('catdel-this').onclick = () => {
+    weekTasks.forEach(skipOccurrence);
+    state.tasks = state.tasks.filter(t => !(t.category === catName && t.weekId === viewWeekId));
+    meta.hiddenWeeks = [...new Set([...(meta.hiddenWeeks || []), viewWeekId])];
+    done();
+  };
+  document.getElementById('catdel-empty').onclick = () => {
+    meta.active = false;
+    meta.hiddenWeeks = [];
+    if (catName === PROTECTED_CATEGORY) state.randomRemoved = true;
+    done();
+  };
+  document.getElementById('catdel-all').onclick = () => {
+    state.tasks = state.tasks.filter(t => t.category !== catName);
+    Object.keys(state.recurrences || {}).forEach(rid => {
+      if (state.recurrences[rid].category === catName) delete state.recurrences[rid];
+    });
+    meta.active = false;
+    meta.hiddenWeeks = [];
+    if (catName === PROTECTED_CATEGORY) state.randomRemoved = true;
+    done();
+  };
+  document.getElementById('catdel-cancel').onclick = close;
+  overlay.onclick = e => { if (e.target === overlay) close(); };
+}
+
+
+/* ---------------- Holidays ----------------
+   state.holidays = [{ id, from, to }] (dates, inclusive). Repeats skip
+   holiday days (a week-level repeat skips a week whose Mon–Fri are all off)
+   and each weekday off takes 8h off that week's planned hours. */
+
+function holidays() {
+  if (!Array.isArray(state.holidays)) state.holidays = [];
+  return state.holidays;
+}
+
+function isHoliday(dateS) {
+  return holidays().some(h => dateS >= h.from && dateS <= h.to);
+}
+
+function isHolidayOcc(key) {
+  if (!isWeekKey(key)) return isHoliday(key);
+  const mon = mondayOf(key);
+  for (let i = 0; i < 5; i++) if (!isHoliday(addDays(mon, i))) return false;
+  return true;
+}
+
+function untouched(t) {
+  return t.status === 'todo' && !noteStats(t).hasText && !noteStats(t).checks;
+}
+
+function fmtRange(from, to) {
+  const f = d => parseDate(d).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  return from === to ? f(from) : `${f(from)} – ${f(to)}`;
+}
+
+function openHolidayModal() {
+  const mon = mondayOf(viewWeekId);
+  document.getElementById('holiday-from').value = mon;
+  document.getElementById('holiday-to').value = addDays(mon, 4);
+  renderHolidayList();
+  document.getElementById('holiday-modal').classList.add('show');
+}
+
+function renderHolidayList() {
+  const el = document.getElementById('holiday-list');
+  const cutoff = mondayOf(shiftWeek(getISOWeek(new Date()), -HISTORY_WEEKS));
+  const list = holidays().filter(h => h.to >= cutoff).sort((a, b) => a.from.localeCompare(b.from));
+  el.innerHTML = list.length
+    ? list.map(h => `<div class="holiday-row"><span>${escapeHtml(fmtRange(h.from, h.to))}</span><button class="icon-btn" data-del-holiday="${h.id}" title="Remove">×</button></div>`).join('')
+    : '<div class="holiday-empty">No holidays planned.</div>';
+  el.querySelectorAll('[data-del-holiday]').forEach(b => {
+    b.onclick = () => {
+      state.holidays = holidays().filter(h => h.id !== b.dataset.delHoliday);
+      ensureRecurringInstances(getISOWeek(new Date()));
+      saveState();
+      renderHolidayList();
+      render();
+    };
+  });
+}
+
+function addHoliday() {
+  let from = document.getElementById('holiday-from').value;
+  let to = document.getElementById('holiday-to').value || from;
+  if (!from) { showToast('Pick the first day off'); return; }
+  if (to < from) [from, to] = [to, from];
+  holidays().push({ id: uid(), from, to });
+  /* Repeat copies on those days go, unless you've already started on them. */
+  const before = state.tasks.length;
+  state.tasks = state.tasks.filter(t =>
+    !(t.recurrenceId && untouched(t) && isHolidayOcc(t.occurrence || t.weekId)));
+  saveState();
+  renderHolidayList();
+  render();
+  const gone = before - state.tasks.length;
+  showToast(`Holiday added${gone ? ` — ${gone} repeat${gone === 1 ? '' : 's'} paused` : ''}`);
+}
+
+/* Hours available in a week: 8h per weekday that isn't a holiday. */
+const WORKDAY_HOURS = 8;
+
+function workdaysIn(weekId) {
+  const mon = mondayOf(weekId);
+  let n = 0;
+  for (let i = 0; i < 5; i++) if (!isHoliday(addDays(mon, i))) n++;
+  return n;
+}
+
+function plannedWeekHours(weekId) {
+  return workdaysIn(weekId) * WORKDAY_HOURS;
+}
+
+/* ---------------- Timers ----------------
+   One timer at a time, for a time category: state.timer = { label, startedAt }.
+   Stopping it adds the elapsed time (to the nearest 3 minutes) to that
+   category, in the week the timer was started. */
+
+function fmtElapsed(ms) {
+  const mins = Math.floor(ms / 60000);
+  return `${Math.floor(mins / 60)}:${pad2(mins % 60)}`;
+}
+
+function startTimer(label) {
+  if (state.timer) stopTimer();
+  state.timer = { label, startedAt: Date.now() };
+  saveState();
+  render();
+  showToast(`Timer started — ${label}`);
+}
+
+function stopTimer() {
+  const tm = state.timer;
+  if (!tm) return;
+  state.timer = null;
+  const hours = Math.max(0.05, Math.round(((Date.now() - tm.startedAt) / 3600000) * 20) / 20);
+  const keep = viewWeekId;
+  viewWeekId = getISOWeek(new Date(tm.startedAt));
+  addHours(tm.label, hours);
+  viewWeekId = keep;
+  render();
+  showToast(`Added ${fmtHours(hours)} — ${tm.label}`);
+}
+
+function renderTimerBits() {
+  const box = document.getElementById('hours-timer');
+  const tm = state.timer;
+  if (box) {
+    if (!tm) { box.hidden = true; box.innerHTML = ''; }
+    else {
+      box.hidden = false;
+      box.innerHTML = `⏱ <span title="${escapeHtml(tm.label)}">${escapeHtml(tm.label)}</span><b data-timer-clock>${fmtElapsed(Date.now() - tm.startedAt)}</b><button type="button" id="timer-stop">Stop</button>`;
+      document.getElementById('timer-stop').onclick = stopTimer;
+    }
+  }
+  const hol = document.getElementById('hours-holiday');
+  if (hol) {
+    const mon = mondayOf(viewWeekId);
+    const off = [];
+    for (let i = 0; i < 7; i++) if (isHoliday(addDays(mon, i))) off.push(i);
+    if (!off.length) { hol.hidden = true; hol.textContent = ''; }
+    else {
+      hol.hidden = false;
+      hol.textContent = `🏖 Holiday: ${off.length === 7 ? 'the whole week' : off.map(i => WEEKDAY_SHORT[i]).join(', ')}`;
+    }
+  }
+}
+
+setInterval(() => {
+  if (!state.timer) return;
+  const txt = fmtElapsed(Date.now() - state.timer.startedAt);
+  document.querySelectorAll('[data-timer-clock]').forEach(el => { el.textContent = txt; });
+}, 20000);
+
+/* ---------------- Live counts ----------------
+   Refresh the progress numbers without rebuilding the board (used while the
+   notes sheet is open). */
+
+function refreshCounts() {
+  const weekTasks = state.tasks.filter(t => t.weekId === viewWeekId);
+  const { total, done, doing } = progressUnits(weekTasks);
+  renderProgressPanel(done, doing, total);
+  renderCategoryPanel(weekTasks, visibleCategories(viewWeekId));
+  if (focusToday) return;
+  document.querySelectorAll('.column[data-cat]').forEach(col => {
+    const u = progressUnits(weekTasks.filter(t => t.category === col.dataset.cat));
+    const txt = col.querySelector('.column-progress-text');
+    const fill = col.querySelector('.column-progress-fill');
+    if (txt) txt.textContent = `${u.done}/${u.total}`;
+    if (fill) fill.style.width = (u.total ? (u.done / u.total) * 100 : 0) + '%';
+  });
+}
+
+/* ---------------- Due today ---------------- */
+
+let focusToday = false;
+
+function dueToday(t) {
+  const today = todayStr();
+  if (!t.deadline) return false;
+  return t.deadline === today || (t.deadline < today && t.status !== 'done');
 }
 
 function escapeHtml(s) {
@@ -2199,9 +3291,39 @@ function fmtHours(n) {
   return (Number.isInteger(v) ? v : v.toFixed(v * 10 % 1 === 0 ? 1 : 2)) + 'h';
 }
 
-function weekTarget() {
-  const n = Number(state.weekHours);
-  return n > 0 ? n : DEFAULT_WEEK_HOURS;
+/* Most recent "add hours" for a week, as a timestamp (0 if never / pre-dates
+   the stamp being recorded). */
+function lastHoursUpdate(weekId) {
+  return hoursForWeek(weekId).reduce((max, s) => {
+    const t = Number(s.updatedAt) || 0;
+    return t > max ? t : max;
+  }, 0);
+}
+
+function fmtStamp(ts) {
+  const d = new Date(ts);
+  const time = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  const day = new Date(d); day.setHours(0, 0, 0, 0);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const diff = Math.round((today - day) / 86400000);
+  if (diff === 0) return `today at ${time}`;
+  if (diff === 1) return `yesterday at ${time}`;
+  return `${d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })} at ${time}`;
+}
+
+function clampPercent(n) {
+  const v = Math.round((Number(n) || 0) * 10) / 10;
+  return Math.min(100, Math.max(0, v));
+}
+
+function fmtPct(n) {
+  const v = Math.round((Number(n) || 0) * 10) / 10;
+  return (Number.isInteger(v) ? v : v.toFixed(1)) + '%';
+}
+
+/* A label's share of a total, as a whole-number percent (0 when nothing logged). */
+function shareOf(part, total) {
+  return total > 0 ? Math.round((part / total) * 100) : 0;
 }
 
 function hoursForWeek(weekId) {
@@ -2301,6 +3423,18 @@ function knownHourLabels() {
   return Array.from(seen.values());
 }
 
+function logHours(label, hours, cleared) {
+  if (!Array.isArray(state.hourLog)) state.hourLog = [];
+  state.hourLog.push({
+    id: uid(),
+    at: Date.now(),
+    weekId: viewWeekId,
+    label,
+    hours: Math.round(hours * 100) / 100,
+    cleared: !!cleared
+  });
+}
+
 function addHours(label, amount) {
   const clean = String(label || '').trim();
   const delta = Number(amount);
@@ -2308,15 +3442,20 @@ function addHours(label, amount) {
   const slices = hoursForWeek(viewWeekId);
   const existing = slices.find(s => labelKey(s.label) === labelKey(clean));
   if (existing) {
+    /* A correction can't take a label below zero, so log what actually moved. */
+    logHours(existing.label, Math.max(delta, -existing.hours));
     existing.hours = Math.round((existing.hours + delta) * 100) / 100;
     if (existing.hours <= 0) slices.splice(slices.indexOf(existing), 1);
+    else existing.updatedAt = Date.now();
   } else {
     if (delta <= 0) return false;
+    logHours(clean, delta);
     slices.push({
       id: uid(),
       label: clean,
       hours: Math.round(delta * 100) / 100,
-      colorIndex: colorIndexForLabel(clean)
+      colorIndex: colorIndexForLabel(clean),
+      updatedAt: Date.now()
     });
   }
   saveState();
@@ -2328,6 +3467,7 @@ function removeHourSlice(id) {
   const slices = hoursForWeek(viewWeekId);
   const idx = slices.findIndex(s => s.id === id);
   if (idx === -1) return;
+  logHours(slices[idx].label, -slices[idx].hours, true);
   slices.splice(idx, 1);
   saveState();
   render();
@@ -2343,7 +3483,7 @@ function hourRows() {
     rows.push({
       label: t.label,
       hours: logged ? logged.hours : 0,
-      target: t.hours,
+      target: t.percent,
       colorIndex: typeof t.colorIndex === 'number' ? t.colorIndex : colorIndexForLabel(t.label),
       sliceId: logged ? logged.id : null
     });
@@ -2370,7 +3510,7 @@ function piePath(cx, cy, r, a0, a1) {
   return `M ${cx} ${cy} L ${x0} ${y0} A ${r} ${r} 0 ${large} 1 ${x1} ${y1} Z`;
 }
 
-function drawPie(parts, total) {
+function drawPie(parts, total, fmt) {
   const svg = document.getElementById('hours-pie');
   if (!svg) return;
   const r = 46;
@@ -2380,7 +3520,7 @@ function drawPie(parts, total) {
     return;
   }
   if (drawn.length === 1) {
-    svg.innerHTML = `<circle cx="50" cy="50" r="${r}" fill="${drawn[0].color}"><title>${escapeHtml(drawn[0].label)}: ${fmtHours(drawn[0].hours)}</title></circle>`;
+    svg.innerHTML = `<circle cx="50" cy="50" r="${r}" fill="${drawn[0].color}"><title>${escapeHtml(drawn[0].label)}: ${fmt(drawn[0].hours)} (100%)</title></circle>`;
     return;
   }
   let angle = -Math.PI / 2;
@@ -2388,7 +3528,8 @@ function drawPie(parts, total) {
     const sweep = (p.hours / total) * Math.PI * 2;
     const d = piePath(50, 50, r, angle, angle + sweep);
     angle += sweep;
-    return `<path d="${d}" fill="${p.color}" stroke="#fff" stroke-width="1.5"><title>${escapeHtml(p.label)}: ${fmtHours(p.hours)}</title></path>`;
+    const pct = Math.round((p.hours / total) * 100);
+    return `<path d="${d}" fill="${p.color}" stroke="#fff" stroke-width="1.5"><title>${escapeHtml(p.label)}: ${fmt(p.hours)} (${pct}%)</title></path>`;
   }).join('');
 }
 
@@ -2403,19 +3544,25 @@ function renderHours() {
   });
 
   const planning = hoursView === 'plan';
+  /* In the plan view every row's magnitude is a percentage of the week, not
+     hours - same shape, different unit, so fmtVal picks the right one. */
   const rows = planning
     ? getIntentions().map(t => ({
         label: t.label,
-        hours: t.hours,
+        hours: t.percent,
         target: null,
         colorIndex: typeof t.colorIndex === 'number' ? t.colorIndex : colorIndexForLabel(t.label),
         sliceId: null
       }))
     : hourRows();
 
+  const fmtVal = planning ? fmtPct : fmtHours;
   const logged = sumHours(rows);
-  const remaining = Math.max(0, weekTarget() - logged);
-  const denom = Math.max(weekTarget(), logged);
+  /* The live pie is a share of the hours actually logged - no week total, no
+     grey remainder. A short week just makes the same circle out of fewer hours.
+     The plan view is already in percent, so there the whole is a flat 100%. */
+  const remaining = planning ? Math.max(0, 100 - logged) : 0;
+  const denom = planning ? Math.max(100, logged) : logged;
 
   if (headingEl) {
     headingEl.textContent = planning ? 'Intended split' : 'Time this week';
@@ -2425,7 +3572,7 @@ function renderHours() {
   if (remaining > 0.001) {
     parts.push({ label: planning ? 'Unplanned' : 'Unallocated', hours: remaining, color: UNALLOCATED_COLOR });
   }
-  drawPie(parts, denom);
+  drawPie(parts, denom, fmtVal);
 
   const legendRows = rows.slice().sort((a, b) => b.hours - a.hours);
   if (remaining > 0.001) {
@@ -2434,29 +3581,59 @@ function renderHours() {
 
   legendEl.innerHTML = legendRows.length
     ? legendRows.map(r => {
+        /* Against a percentage plan the comparable number is this label's
+           share of the week, not its raw hours. */
+        const share = r.grey ? 0 : shareOf(r.hours, logged);
         const cls = [
           'hours-row',
           r.grey ? 'grey' : '',
           !r.grey && r.hours === 0 ? 'untracked' : '',
-          r.target && r.hours > r.target ? 'over' : ''
+          r.target && share > r.target ? 'over' : ''
         ].filter(Boolean).join(' ');
-        const target = r.target ? `<span class="hours-target">/${fmtHours(r.target)}</span>` : '';
+        const weekH = plannedWeekHours(viewWeekId);
+        const target = r.target
+          ? `<span class="hours-target" title="${fmtHours(r.target / 100 * weekH)} planned this week"> ${share}%/${fmtPct(r.target)}</span>`
+          : (planning && !r.grey ? `<span class="hours-target"> · ${fmtHours(r.hours / 100 * weekH)}</span>` : '');
         const swatch = r.grey
           ? `<span class="hours-swatch" style="background:${UNALLOCATED_COLOR}"></span>`
           : `<button type="button" class="hours-swatch" style="background:${colorForIndex(r.colorIndex)}" data-color-label="${escapeHtml(r.label)}" data-color-current="${r.colorIndex}" title="Change this slice's colour"></button>`;
         const del = r.sliceId
           ? `<button class="hours-del" data-del-hours="${r.sliceId}" title="Clear this week's hours">×</button>`
           : '<span class="hours-del-spacer"></span>';
-        return `<div class="${cls}">${swatch}<span class="hours-label" title="${escapeHtml(r.label)}">${escapeHtml(r.label)}</span><span class="hours-val">${fmtHours(r.hours)}${target}</span>${del}</div>`;
+        const running = state.timer && labelKey(state.timer.label) === labelKey(r.label);
+        const play = !planning && !r.grey
+          ? `<button type="button" class="hours-play${running ? ' on' : ''}" data-timer-label="${escapeHtml(r.label)}" title="${running ? 'Stop and add the time' : 'Start a timer for ' + escapeHtml(r.label)}">${running ? '■' : '▶'}</button>`
+          : '';
+        return `<div class="${cls}">${swatch}<span class="hours-label" title="${escapeHtml(r.label)}">${escapeHtml(r.label)}</span>${play}<span class="hours-val">${fmtVal(r.hours)}${target}</span>${del}</div>`;
       }).join('')
     : '<div class="hours-row grey"><span class="hours-label">Nothing logged yet</span></div>';
 
-  const over = logged > weekTarget();
+  const over = planning && logged > 100;
   totalEl.className = 'hours-total' + (over ? ' over' : '');
+  const weekH = plannedWeekHours(viewWeekId);
+  const offDays = 5 - workdaysIn(viewWeekId);
+  const weekNote = offDays ? ` (${offDays} holiday day${offDays === 1 ? '' : 's'})` : '';
   totalEl.innerHTML = planning
-    ? `<b>${fmtHours(logged)}</b> planned of ${weekTarget()}h${over ? ` — ${fmtHours(logged - weekTarget())} over` : ''}`
-    : `<b>${fmtHours(logged)}</b> of ${weekTarget()}h${over ? ` — ${fmtHours(logged - weekTarget())} over` : ` — ${fmtHours(remaining)} left`}`;
+    ? `<b>${fmtPct(logged)}</b> of ${fmtHours(weekH)}${weekNote} assigned${over ? ` — ${fmtPct(logged - 100)} over` : (remaining > 0.001 ? ` — ${fmtPct(remaining)} unassigned` : '')}`
+    : `<b>${fmtHours(logged)}</b> of ${fmtHours(weekH)} planned this week${weekNote}`;
 
+  renderSuggestion(planning);
+
+  const stampEl = document.getElementById('hours-stamp');
+  if (stampEl) {
+    const last = planning ? 0 : lastHoursUpdate(viewWeekId);
+    stampEl.textContent = last ? `Last added ${fmtStamp(last)}` : '';
+  }
+
+  renderTimerBits();
+  legendEl.querySelectorAll('[data-timer-label]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const label = btn.dataset.timerLabel;
+      if (state.timer && labelKey(state.timer.label) === labelKey(label)) stopTimer();
+      else startTimer(label);
+    });
+  });
   legendEl.querySelectorAll('[data-del-hours]').forEach(btn => {
     btn.addEventListener('click', () => removeHourSlice(btn.dataset.delHours));
   });
@@ -2470,16 +3647,174 @@ function renderHours() {
   });
 }
 
+/* ----- Suggested allocation from the last 4 weeks -----
+   If, over the last 4 finished weeks, a label's share kept landing on the
+   same side of its intention (every week with hours logged, at least 3 of
+   them, and on average 5+ points off), the Plan tab gets a dot and offers
+   the average split of those weeks as a new allocation. */
+const SUGGEST_WEEKS = 4;
+const SUGGEST_MIN_WEEKS = 3;
+const SUGGEST_MIN_GAP = 5;
+
+function allocationSuggestion() {
+  const targets = getIntentions();
+  if (!targets.length) return null;
+  const current = getISOWeek(new Date());
+  const weeks = [];
+  for (let i = 1; i <= SUGGEST_WEEKS; i++) {
+    const w = shiftWeek(current, -i);
+    const slices = (state.hours && state.hours[w]) || [];
+    const total = sumHours(slices);
+    if (total > 0) weeks.push({ slices, total });
+  }
+  if (weeks.length < SUGGEST_MIN_WEEKS) return null;
+
+  const shareIn = (wk, label) => {
+    const s = wk.slices.find(x => labelKey(x.label) === labelKey(label));
+    return s ? (s.hours / wk.total) * 100 : 0;
+  };
+  /* Every label that is planned, plus any unplanned label that takes 5%+ on average. */
+  const labels = targets.map(t => t.label);
+  weeks.forEach(wk => wk.slices.forEach(s => {
+    if (!labels.some(l => labelKey(l) === labelKey(s.label))) labels.push(s.label);
+  }));
+  const rows = labels.map(label => {
+    const target = targets.find(t => labelKey(t.label) === labelKey(label));
+    const shares = weeks.map(wk => shareIn(wk, label));
+    const avg = shares.reduce((a, b) => a + b, 0) / shares.length;
+    const tp = target ? target.percent : 0;
+    const consistent = shares.every(s => s > tp) || shares.every(s => s < tp);
+    return {
+      label,
+      from: tp,
+      avg,
+      colorIndex: target && typeof target.colorIndex === 'number' ? target.colorIndex : colorIndexForLabel(label),
+      flag: consistent && Math.abs(avg - tp) >= SUGGEST_MIN_GAP
+    };
+  }).filter(r => r.from > 0 || r.avg >= SUGGEST_MIN_GAP);
+  if (!rows.some(r => r.flag)) return null;
+
+  /* Scale to the same total the plan has now (usually 100%), whole numbers. */
+  const planTotal = Math.min(100, sumPercent(targets)) || 100;
+  const avgTotal = rows.reduce((a, r) => a + r.avg, 0) || 1;
+  rows.forEach(r => { r.to = Math.round((r.avg / avgTotal) * planTotal); });
+  const drift = planTotal - rows.reduce((a, r) => a + r.to, 0);
+  if (drift) rows.slice().sort((a, b) => b.avg - a.avg)[0].to += drift;
+  const kept = rows.filter(r => r.to > 0 || r.from > 0);
+  const signature = kept.map(r => `${labelKey(r.label)}:${r.to}`).join('|');
+  if (state.dismissedSuggestion === signature) return null;
+  return { rows: kept, weeks: weeks.length, signature };
+}
+
+function renderSuggestion(planning) {
+  const box = document.getElementById('hours-suggest');
+  const dot = document.getElementById('plan-dot');
+  const sug = allocationSuggestion();
+  if (dot) dot.hidden = !sug;
+  if (!box) return;
+  if (!sug || !planning) { box.hidden = true; box.innerHTML = ''; return; }
+  const flagged = sug.rows.filter(r => r.flag).map(r => r.label);
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="hours-suggest-head">Suggested new allocation</div>
+    <div class="hours-suggest-why">Over the last ${sug.weeks} weeks ${escapeHtml(flagged.join(', '))} kept landing ${flagged.length === 1 ? 'away from its' : 'away from their'} intention. This is the split you actually had:</div>
+    ${sug.rows.map(r => `
+      <div class="hours-suggest-row${r.flag ? ' flag' : ''}">
+        <span class="sw" style="background:${colorForIndex(r.colorIndex)}"></span>
+        <span class="lbl" title="${escapeHtml(r.label)}">${escapeHtml(r.label)}</span>
+        <span class="from">${fmtPct(r.from)}</span>→<span class="to">${fmtPct(r.to)}</span>
+      </div>`).join('')}
+    <div class="hours-suggest-actions">
+      <button type="button" class="use" id="suggest-use">Use this split</button>
+      <button type="button" id="suggest-dismiss">Keep my plan</button>
+    </div>`;
+  document.getElementById('suggest-use').onclick = () => {
+    state.hourTargets = sug.rows.filter(r => r.to > 0).map(r => {
+      const old = getIntentions().find(t => labelKey(t.label) === labelKey(r.label));
+      return { id: old ? old.id : uid(), label: r.label, percent: clampPercent(r.to), colorIndex: r.colorIndex };
+    });
+    state.dismissedSuggestion = null;
+    saveState();
+    render();
+    showToast('Intentions updated from the last weeks');
+  };
+  document.getElementById('suggest-dismiss').onclick = () => {
+    state.dismissedSuggestion = sug.signature;
+    saveState();
+    render();
+  };
+}
+
+/* ----- Hours log (last 7 days) ----- */
+
+function openHoursLog() {
+  const listEl = document.getElementById('hours-log-list');
+  const sumEl = document.getElementById('hours-log-summary');
+  const cutoff = new Date();
+  cutoff.setHours(0, 0, 0, 0);
+  cutoff.setDate(cutoff.getDate() - (HOUR_LOG_DAYS - 1));
+  const entries = (state.hourLog || [])
+    .filter(e => e.at >= cutoff.getTime())
+    .sort((a, b) => b.at - a.at);
+
+  const total = sumHours(entries);
+  sumEl.innerHTML = entries.length
+    ? `<b>${fmtHours(total)}</b> reported in the last ${HOUR_LOG_DAYS} days across ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}.`
+    : `Nothing reported in the last ${HOUR_LOG_DAYS} days.`;
+
+  const days = [];
+  entries.forEach(e => {
+    const d = new Date(e.at); d.setHours(0, 0, 0, 0);
+    const key = d.getTime();
+    let day = days.find(x => x.key === key);
+    if (!day) { day = { key, entries: [] }; days.push(day); }
+    day.entries.push(e);
+  });
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const dayName = key => {
+    const diff = Math.round((today - key) / 86400000);
+    if (diff === 0) return 'Today';
+    if (diff === 1) return 'Yesterday';
+    return new Date(key).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+  };
+  const signed = h => (h < 0 ? '−' : '+') + fmtHours(Math.abs(h));
+  const time = ts => new Date(ts).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  /* Hours booked onto a week other than the one they were reported in get
+     that week named, so back-filling last week reads clearly. */
+  const tags = e => [
+    e.cleared ? '<span class="hlog-tag">cleared</span>' : '',
+    e.weekId && e.weekId !== getISOWeek(new Date(e.at)) ? `<span class="hlog-tag">${escapeHtml(formatWeek(e.weekId))}</span>` : ''
+  ].filter(Boolean).join(' ');
+
+  listEl.innerHTML = days.map(day => `
+    <div class="hlog-day">
+      <div class="hlog-day-head"><span>${dayName(day.key)}</span><span>${fmtHours(sumHours(day.entries))}</span></div>
+      ${day.entries.map(e => `
+        <div class="hlog-row${e.hours < 0 ? ' neg' : ''}">
+          <span class="hlog-time">${time(e.at)}</span>
+          <span class="hours-swatch" style="background:${colorForIndex(colorIndexForLabel(e.label))}"></span>
+          <span class="hlog-label" title="${escapeHtml(e.label)}">${escapeHtml(e.label)} ${tags(e)}</span>
+          <span class="hlog-val">${signed(e.hours)}</span>
+        </div>`).join('')}
+    </div>`).join('');
+
+  document.getElementById('hours-log-modal').classList.add('show');
+}
+
+function closeHoursLog() {
+  document.getElementById('hours-log-modal').classList.remove('show');
+}
+
 /* ----- "Add hours" dialog ----- */
 
 function refreshHoursRemaining() {
   const el = document.getElementById('hours-remaining');
   if (!el) return;
   const logged = sumHours(hoursForWeek(viewWeekId));
-  const left = Math.round((weekTarget() - logged) * 100) / 100;
-  el.innerHTML = left > 0
-    ? `${formatWeek(viewWeekId)} — <b>${fmtHours(logged)}</b> logged, <b>${fmtHours(left)}</b> still unallocated.`
-    : `${formatWeek(viewWeekId)} — <b>${fmtHours(logged)}</b> logged, the full ${weekTarget()}h is accounted for.`;
+  const slices = hoursForWeek(viewWeekId).filter(s => s.hours > 0.001).length;
+  el.innerHTML = logged > 0
+    ? `${formatWeek(viewWeekId)} — <b>${fmtHours(logged)}</b> logged so far across ${slices} ${slices === 1 ? 'label' : 'labels'}.`
+    : `${formatWeek(viewWeekId)} — nothing logged yet.`;
 }
 
 function openHoursModal(prefill) {
@@ -2548,7 +3883,8 @@ function renderIntentDraft() {
     <div class="intent-row" data-intent-index="${i}">
       <button type="button" class="intent-dot" style="background:${colorForIndex(row.colorIndex)}" title="Change this slice's colour"></button>
       <input type="text" class="intent-label" value="${escapeHtml(row.label)}" placeholder="Label">
-      <input type="number" class="intent-hours" value="${row.hours}" min="0" step="0.5">
+      <input type="number" class="intent-hours" value="${row.percent}" min="0" max="100" step="1">
+      <span class="intent-unit">%</span>
       <button type="button" class="intent-del" title="Remove">×</button>
     </div>
   `).join('');
@@ -2559,7 +3895,7 @@ function renderIntentDraft() {
       intentDraft[i].label = e.target.value;
     });
     rowEl.querySelector('.intent-hours').addEventListener('input', e => {
-      intentDraft[i].hours = Math.max(0, parseFloat(e.target.value) || 0);
+      intentDraft[i].percent = clampPercent(parseFloat(e.target.value) || 0);
       updateIntentSummary();
     });
     rowEl.querySelector('.intent-del').addEventListener('click', () => {
@@ -2578,21 +3914,18 @@ function renderIntentDraft() {
   updateIntentSummary();
 }
 
-function draftWeekHours() {
-  const n = Number(document.getElementById('intent-week-hours').value);
-  return n > 0 ? n : DEFAULT_WEEK_HOURS;
+function sumPercent(list) {
+  return Math.round(list.reduce((s, e) => s + (Number(e.percent) || 0), 0) * 10) / 10;
 }
 
 function updateIntentSummary() {
   const sumEl = document.getElementById('intent-summary');
   if (!sumEl || !intentDraft) return;
-  const target = draftWeekHours();
-  const total = sumHours(intentDraft);
-  const left = Math.round((target - total) * 100) / 100;
-  sumEl.className = 'intent-summary' + (total > target ? ' over' : '');
-  sumEl.innerHTML = total > target
-    ? `<b>${fmtHours(total)}</b> planned — ${fmtHours(total - target)} over a ${fmtHours(target)} week.`
-    : `<b>${fmtHours(total)}</b> planned — ${fmtHours(left)} left to assign.`;
+  const total = sumPercent(intentDraft);
+  sumEl.className = 'intent-summary' + (total > 100 ? ' over' : '');
+  sumEl.innerHTML = total > 100
+    ? `<b>${fmtPct(total)}</b> assigned — ${fmtPct(total - 100)} over a whole week.`
+    : `<b>${fmtPct(total)}</b> assigned — ${fmtPct(100 - total)} left to assign.`;
 }
 
 function openIntentionsModal() {
@@ -2600,15 +3933,14 @@ function openIntentionsModal() {
   intentDraft = existing.length
     ? existing.map(t => ({
         label: t.label,
-        hours: t.hours,
+        percent: t.percent,
         colorIndex: typeof t.colorIndex === 'number' ? t.colorIndex : colorIndexForLabel(t.label)
       }))
     // no plan yet: borrow this week's labels so they need not be retyped, but
     // start every one at 0 - the intention is stated from scratch, not anchored
     // on whatever one week happened to look like
-    : hoursForWeek(viewWeekId).map(s => ({ label: s.label, hours: 0, colorIndex: s.colorIndex }));
-  if (!intentDraft.length) intentDraft = [{ label: '', hours: 0, colorIndex: 0 }];
-  document.getElementById('intent-week-hours').value = weekTarget();
+    : hoursForWeek(viewWeekId).map(s => ({ label: s.label, percent: 0, colorIndex: s.colorIndex }));
+  if (!intentDraft.length) intentDraft = [{ label: '', percent: 0, colorIndex: 0 }];
   renderIntentDraft();
   document.getElementById('intentions-modal').classList.add('show');
   const first = document.querySelector('#intent-rows .intent-label');
@@ -2624,19 +3956,18 @@ function saveIntentions() {
   const cleaned = [];
   intentDraft.forEach(row => {
     const label = String(row.label || '').trim();
-    const hours = Math.max(0, Math.round((Number(row.hours) || 0) * 100) / 100);
-    if (!label || !hours) return;
+    const percent = clampPercent(row.percent);
+    if (!label || !percent) return;
     if (cleaned.some(c => labelKey(c.label) === labelKey(label))) return;
-    cleaned.push({ label, hours, colorIndex: row.colorIndex });
+    cleaned.push({ label, percent, colorIndex: row.colorIndex });
   });
-  state.weekHours = draftWeekHours();
   state.hourTargets = cleaned;
   // a colour set here is the label's colour everywhere, including weeks already logged
   cleaned.forEach(t => applyLabelColor(t.label, t.colorIndex));
   saveState();
   closeIntentionsModal();
   render();
-  showToast(cleaned.length ? `Intentions saved — ${fmtHours(sumHours(cleaned))} planned` : 'Intentions cleared');
+  showToast(cleaned.length ? `Intentions saved — ${fmtPct(sumPercent(cleaned))} assigned` : 'Intentions cleared');
 }
 
 /* ---------------- Task notes ---------------- */
@@ -2665,6 +3996,24 @@ function noteStats(task) {
   };
 }
 
+/* Progress counts every task plus every checklist item in its notes, each
+   as its own unit, so a task with three subtasks is worth four. */
+function progressUnits(tasks) {
+  const u = { total: 0, done: 0, doing: 0 };
+  tasks.forEach(t => {
+    u.total++;
+    if (t.status === 'done') u.done++;
+    else if (t.status === 'doing') u.doing++;
+    (Array.isArray(t.notes) ? t.notes : []).forEach(l => {
+      if (l.type !== 'check' || !(l.text || '').trim()) return;
+      u.total++;
+      if (l.status === 'done') u.done++;
+      else if (l.status === 'doing') u.doing++;
+    });
+  });
+  return u;
+}
+
 function currentNotesTask() {
   return notesTaskId ? state.tasks.find(t => t.id === notesTaskId) : null;
 }
@@ -2687,7 +4036,7 @@ function markNotesChanged() {
 
 function scheduleNotesSave() {
   if (notesSaveTimer) clearTimeout(notesSaveTimer);
-  notesSaveTimer = setTimeout(() => { notesSaveTimer = null; saveStateNoUndo(); }, 400);
+  notesSaveTimer = setTimeout(() => { notesSaveTimer = null; saveStateNoUndo(); refreshCounts(); }, 400);
 }
 
 function autoGrowNote(ta) {
@@ -2705,9 +4054,7 @@ function focusNoteText(row, atEnd) {
 }
 
 function notePlaceholder(type) {
-  if (type === 'check') return 'Checklist item…';
-  if (type === 'bullet') return 'Bullet point…';
-  return 'Write a note…';
+  return type === 'check' ? 'Checklist item…' : 'Write a note…';
 }
 
 function buildNoteRow(line) {
@@ -2719,9 +4066,7 @@ function buildNoteRow(line) {
 
   const marker = document.createElement('div');
   marker.className = 'note-marker';
-  if (line.type === 'bullet') {
-    marker.innerHTML = '<span class="note-bullet"></span>';
-  } else if (line.type === 'check') {
+  if (line.type === 'check') {
     marker.innerHTML = '<button type="button" class="note-check" title="Cycle: to do → doing → done"></button>';
   }
   row.appendChild(marker);
@@ -2746,16 +4091,11 @@ function buildNoteRow(line) {
     const l = findNoteLine(row.dataset.lineId);
     if (!l) return;
     let value = ta.value;
-    let newType = null;
-    if (l.type === 'text' && /^[-*]\s/.test(value)) {
-      value = value.replace(/^[-*]\s/, '');
-      newType = 'bullet';
-    } else if (l.type !== 'check' && /^\[\s?\]\s/.test(value)) {
-      value = value.replace(/^\[\s?\]\s/, '');
-      newType = 'check';
-    }
+    /* "[] " typed into an otherwise empty note turns it into a checklist item. */
+    const toCheck = l.type === 'text' && /^\[\s?\]\s$/.test(value);
+    if (toCheck) value = '';
     l.text = value;
-    if (newType) { setNoteType(row, newType); return; }
+    if (toCheck) { setNoteType(row, 'check'); return; }
     if (ta.value !== value) ta.value = value;
     autoGrowNote(ta);
     scheduleNotesSave();
@@ -2763,9 +4103,11 @@ function buildNoteRow(line) {
 
   ta.addEventListener('keydown', e => {
     const l = findNoteLine(row.dataset.lineId);
-    if (e.key === 'Enter' && !e.shiftKey) {
+    /* A note block keeps its own newlines, so let it grow as they are typed. */
+    if (e.key === 'Enter' && l && l.type === 'text') requestAnimationFrame(() => autoGrowNote(ta));
+    if (e.key === 'Enter' && !e.shiftKey && l && l.type === 'check') {
       e.preventDefault();
-      addNoteRowAfter(row, l ? l.type : 'text');
+      addNoteRowAfter(row, 'check');
     } else if (e.key === 'Backspace' && ta.value === '' && ta.selectionStart === 0) {
       e.preventDefault();
       if (l && l.type !== 'text') setNoteType(row, 'text');
@@ -2869,6 +4211,20 @@ function applyNoteTool(type) {
   if (!row) row = listEl.lastElementChild;
   if (!row) return;
   const line = findNoteLine(row.dataset.lineId);
+  /* Already writing a note? "Note" just carries on in the same block. */
+  if (type === 'text' && line && line.type === 'text') {
+    const ta = row.querySelector('.note-text');
+    if (!ta) return;
+    ta.focus();
+    if (ta.value && !ta.value.endsWith('\n')) {
+      ta.value += '\n';
+      line.text = ta.value;
+      autoGrowNote(ta);
+      markNotesChanged();
+    }
+    ta.setSelectionRange(ta.value.length, ta.value.length);
+    return;
+  }
   if (line && (line.text || '').trim()) addNoteRowAfter(row, type);
   else setNoteType(row, type);
 }
@@ -2879,6 +4235,7 @@ function updateNotesProgress() {
   if (!task || !el) return;
   const st = noteStats(task);
   el.textContent = st.checks ? `${st.checksDone}/${st.checks} ticked off` : '';
+  refreshCounts();
 }
 
 function openNotes(id) {
@@ -2925,9 +4282,40 @@ function closeNotes() {
   render();
 }
 
-function renderTask(t) {
+/* A series with several copies in one week (daily, every weekday, ...) shows
+   as one row: today's copy, else the next one coming, else the last. Every
+   copy is still its own task, so each day counts in the progress. */
+function collapseSeries(list) {
+  const groups = new Map();
+  list.forEach(t => {
+    if (!t.recurrenceId) return;
+    if (!groups.has(t.recurrenceId)) groups.set(t.recurrenceId, []);
+    groups.get(t.recurrenceId).push(t);
+  });
+  const info = new Map();
+  const hidden = new Set();
+  const today = todayStr();
+  groups.forEach(copies => {
+    if (copies.length < 2) return;
+    copies.sort((a, b) => occDate(a.occurrence || a.weekId).localeCompare(occDate(b.occurrence || b.weekId)));
+    const shown = copies.find(c => c.deadline === today)
+      || copies.find(c => (c.deadline || '') > today)
+      || copies[copies.length - 1];
+    copies.forEach(c => { if (c !== shown) hidden.add(c.id); });
+    info.set(shown.id, { done: copies.filter(c => c.status === 'done').length, total: copies.length });
+  });
+  return { shown: list.filter(t => !hidden.has(t.id)), info };
+}
+
+function renderTask(t, series) {
   if (t.id === editingId) {
-    const isRec = t.recurrence === 'weekly';
+    const rec = t.recurrenceId && state.recurrences && state.recurrences[t.recurrenceId];
+    const repKey = 'edit:' + t.id;
+    const base = rec ? rec.rule.start : (t.deadline || mondayOf(t.weekId));
+    if (!repeatDrafts[repKey]) {
+      const preset = rec ? matchPreset(rec.rule, base) : 'none';
+      repeatDrafts[repKey] = preset ? { value: preset } : { value: 'custom', custom: rec.rule };
+    }
     return `
       <div class="task-edit" data-edit-id="${t.id}">
         <input type="text" class="edit-title" value="${escapeHtml(t.title)}" placeholder="Task title">
@@ -2942,18 +4330,23 @@ function renderTask(t) {
           <button type="button" class="prio-opt prio-opt-med${t.priority === 'med' ? ' active' : ''}" data-prio="med">Med</button>
           <button type="button" class="prio-opt prio-opt-low${!t.priority ? ' active' : ''}" data-prio="low">Low</button>
         </div>
-        <button type="button" class="recurring-toggle ${isRec ? 'active' : ''}" data-edit-recurring="${t.id}" title="Toggle weekly repeat">
-          ${ICONS.repeat}<span>Repeats weekly</span>
-        </button>
+        ${repeatSelectHTML(repKey, base)}
+        <div class="move-week">
+          <span class="prio-label">Week</span>
+          <button type="button" data-move-week="-1" data-move-id="${t.id}" title="Move to the previous week">◀</button>
+          <span class="move-week-label">${t.weekId.split('-W')[1]}</span>
+          <button type="button" data-move-week="1" data-move-id="${t.id}" title="Move to the next week">▶</button>
+        </div>
       </div>
     `;
   }
   const dCls = deadlineClass(t.deadline, t.status);
   const pill = t.deadline
-    ? `<span class="deadline-pill ${dCls}">${escapeHtml(formatDeadline(t.deadline))}</span>`
+    ? `<span class="deadline-pill ${dCls}" title="${escapeHtml(formatDeadlineFull(t.deadline))}">${escapeHtml(formatDeadlineShort(t.deadline))}</span>`
     : '';
-  const recBadge = t.recurrence === 'weekly'
-    ? `<span class="recurring-badge" title="Repeats weekly">${ICONS.repeat}</span>`
+  const recRule = t.recurrenceId && state.recurrences && state.recurrences[t.recurrenceId];
+  const recBadge = recRule
+    ? `<span class="recurring-badge" title="${escapeHtml(summarizeRule(recRule.rule))}">${ICONS.repeat}</span>`
     : '';
   const prioCls = t.priority === 'high' ? ' prio-high' : t.priority === 'med' ? ' prio-med' : ' prio-low';
   const st = noteStats(t);
@@ -2966,6 +4359,7 @@ function renderTask(t) {
       <div class="status-dot" data-toggle-status="${t.id}" title="Cycle status"></div>
       <div class="task-title" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</div>
       ${recBadge}
+      ${series ? `<span class="series-count" title="${series.done} of ${series.total} done this week — each day counts on its own">${series.done}/${series.total}</span>` : ''}
       ${noteBadge}
       ${pill}
       <button class="icon-btn task-delete" data-delete="${t.id}" title="Delete">×</button>
@@ -2979,30 +4373,44 @@ function saveEdit(id) {
   if (!editEl) return;
   const title = editEl.querySelector('.edit-title').value.trim();
   const deadline = editEl.querySelector('.edit-deadline').value || null;
-  const recToggle = editEl.querySelector('[data-edit-recurring]');
-  const wantsRecurring = recToggle && recToggle.classList.contains('active');
   const prioEl = editEl.querySelector('.prio-opt.active');
   const prio = prioEl ? prioEl.dataset.prio : 'low';
   const task = state.tasks.find(t => t.id === id);
   if (!task || !title) return;
+  const repKey = 'edit:' + id;
+  const newRule = readRepeatRule(repKey, baseDateForRepeatKey(repKey));
+  delete repeatDrafts[repKey];
+  const oldTitle = task.title;
+  const oldPrio = task.priority || null;
   task.title = title;
   task.deadline = deadline;
   task.priority = (prio === 'high' || prio === 'med') ? prio : null;
-  if (wantsRecurring) {
-    task.recurrence = 'weekly';
-    if (!task.recurrenceId) task.recurrenceId = uid();
-    if (state.stoppedRecurrences) {
-      state.stoppedRecurrences = state.stoppedRecurrences.filter(rid => rid !== task.recurrenceId);
-    }
-    state.skippedRecurrences = (state.skippedRecurrences || [])
-      .filter(key => key.split('|')[0] !== task.recurrenceId);
-    ensureRecurringInstances(getISOWeek(new Date()));
-  } else if (task.recurrenceId) {
-    const recurrenceId = task.recurrenceId;
-    task.recurrence = null;
+  const rid = task.recurrenceId;
+  const rec = rid && state.recurrences && state.recurrences[rid];
+  if (rec && !newRule) {
+    /* Stop repeating: this one stays as a plain task, later ones go. */
+    endSeriesFrom(rid, task.occurrence || task.weekId, task.id);
     task.recurrenceId = null;
-    stopRecurrence({ recurrenceId, weekId: shiftWeek(task.weekId, 1) });
+    task.occurrence = null;
+  } else if (rec && !sameRule(newRule, rec.rule)) {
+    /* New rule from this task on; earlier ones keep the old series. */
+    endSeriesFrom(rid, task.occurrence || task.weekId, task.id);
+    startSeries(task, newRule);
+  } else if (rec) {
+    /* Same rule: the edit carries to this and every later untouched copy. */
+    rec.title = title;
+    rec.priority = task.priority;
+    const from = occDate(task.occurrence || task.weekId);
+    state.tasks.forEach(o => {
+      if (o.id === task.id || o.recurrenceId !== rid || o.status !== 'todo') return;
+      if (occDate(o.occurrence || o.weekId) <= from) return;
+      if (o.title === oldTitle) o.title = title;
+      if ((o.priority || null) === oldPrio) o.priority = task.priority;
+    });
+  } else if (newRule) {
+    startSeries(task, newRule);
   }
+  if (task.recurrenceId) ensureRecurringInstances(getISOWeek(new Date()));
   editingId = null;
   saveState();
   render();
@@ -3015,22 +4423,26 @@ function submitAddTask(cat) {
   if (!titleInput) return;
   const title = titleInput.value.trim();
   if (!title) return;
-  const recurringToggle = document.querySelector(`[data-add-recurring="${CSS.escape(cat)}"]`);
-  const isRecurring = recurringToggle && recurringToggle.classList.contains('active');
-  state.tasks.push({
+  const repKey = 'add:' + cat;
+  const rule = readRepeatRule(repKey, baseDateForRepeatKey(repKey));
+  const task = {
     id: uid(),
     weekId: viewWeekId,
     category: cat,
     title,
     status: 'todo',
     createdAt: new Date().toISOString(),
-    deadline: dateInput && dateInput.value ? dateInput.value : null,
+    deadline: dateInput && dateInput.value ? dateInput.value : (focusToday && viewWeekId === getISOWeek(new Date()) ? todayStr() : null),
     rolledOver: false,
     priority: null,
-    recurrence: isRecurring ? 'weekly' : null,
-    recurrenceId: isRecurring ? uid() : null
-  });
-  if (isRecurring) ensureRecurringInstances(getISOWeek(new Date()));
+    recurrenceId: null
+  };
+  state.tasks.push(task);
+  if (rule) {
+    startSeries(task, rule);
+    ensureRecurringInstances(getISOWeek(new Date()));
+  }
+  delete repeatDrafts[repKey];
   saveState();
   render();
   const nextInput = document.querySelector(`.add-task-title[data-add-cat="${CSS.escape(cat)}"]`);
@@ -3066,20 +4478,18 @@ function renderProgressPanel(done, doing, total) {
   `;
 }
 
-function renderCategoryPanel(tasksThisWeek) {
+function renderCategoryPanel(tasksThisWeek, shownCats) {
   const rowsEl = document.getElementById('cat-rows');
   const footEl = document.getElementById('cat-foot');
   if (!rowsEl) return;
 
-  const rows = state.categories.map(cat => {
+  const rows = shownCats.map(cat => {
     const tasks = tasksThisWeek.filter(t => t.category === cat.name);
     return {
       name: cat.name,
       icon: cat.icon,
       color: getColor(cat).primary,
-      total: tasks.length,
-      done: tasks.filter(t => t.status === 'done').length,
-      doing: tasks.filter(t => t.status === 'doing').length
+      ...progressUnits(tasks)
     };
   });
 
@@ -3122,17 +4532,20 @@ function render() {
   if (h1) h1.style.setProperty('--week-progress', getWeekProgress() + '%');
 
   const tasksThisWeek = state.tasks.filter(t => t.weekId === viewWeekId);
-  const total = tasksThisWeek.length;
-  const done = tasksThisWeek.filter(t => t.status === 'done').length;
-  const doing = tasksThisWeek.filter(t => t.status === 'doing').length;
+  const { total, done, doing } = progressUnits(tasksThisWeek);
   renderProgressPanel(done, doing, total);
-  renderCategoryPanel(tasksThisWeek);
+  const shownCats = visibleCategories(viewWeekId);
+  renderCategoryPanel(tasksThisWeek, shownCats);
   renderHours();
 
   const columnsEl = document.getElementById('columns');
   columnsEl.innerHTML = '';
 
-  state.categories.forEach(cat => {
+  const focusOn = focusToday && viewWeekId === getISOWeek(new Date());
+  let focusShown = 0;
+  shownCats.forEach(cat => {
+    if (focusOn && !collapseSeries(tasksThisWeek.filter(t => t.category === cat.name)).shown.some(dueToday)) return;
+    focusShown++;
     const col = document.createElement('div');
     col.className = 'column';
     col.dataset.cat = cat.name;
@@ -3143,10 +4556,14 @@ function render() {
     col.style.setProperty('--accent-soft', color.soft);
 
     const prioRank = { high: 0, med: 1 };
-    const tasks = tasksThisWeek.filter(t => t.category === cat.name)
+    const catTasks = tasksThisWeek.filter(t => t.category === cat.name);
+    const collapsed = collapseSeries(catTasks);
+    const tasks = collapsed.shown
+      .filter(t => !focusOn || dueToday(t))
       .sort((a, b) => (prioRank[a.priority] ?? 2) - (prioRank[b.priority] ?? 2));
-    const colDone = tasks.filter(t => t.status === 'done').length;
-    const colTotal = tasks.length;
+    const colUnits = progressUnits(focusOn ? tasks : catTasks);
+    const colDone = colUnits.done;
+    const colTotal = colUnits.total;
     const colPct = colTotal ? (colDone / colTotal) * 100 : 0;
 
     const titleHTML = editingCategory === cat.name
@@ -3167,7 +4584,7 @@ function render() {
       </div>
       <div class="task-list">
         ${tasks.length === 0 ? '<div class="empty-state">No tasks yet</div>' : ''}
-        ${tasks.map(t => renderTask(t)).join('')}
+        ${tasks.map(t => renderTask(t, collapsed.info.get(t.id))).join('')}
       </div>
       <div class="add-task${addingFor === cat.name ? ' expanded' : ''}">
         ${addingFor === cat.name
@@ -3178,9 +4595,7 @@ function render() {
               <button class="add-task-submit" data-add-submit="${escapeHtml(cat.name)}">Add</button>
               <button class="icon-btn add-task-cancel" data-add-cancel="${escapeHtml(cat.name)}" title="Close">×</button>
             </div>
-            <button type="button" class="recurring-toggle" data-add-recurring="${escapeHtml(cat.name)}" title="Toggle weekly repeat">
-              ${ICONS.repeat}<span>Repeats weekly</span>
-            </button>
+            ${repeatSelectHTML('add:' + cat.name, repeatBaseDate(null))}
           `
           : `<button class="add-task-toggle" data-add-toggle="${escapeHtml(cat.name)}">+ Add task</button>`
         }
@@ -3189,24 +4604,20 @@ function render() {
     columnsEl.appendChild(col);
   });
 
+  if (focusOn && !focusShown) {
+    const empty = document.createElement('div');
+    empty.className = 'focus-empty';
+    empty.textContent = 'Nothing due today 🎉';
+    columnsEl.appendChild(empty);
+  }
+  const focusBtn = document.getElementById('focus-btn');
+  if (focusBtn) focusBtn.classList.toggle('active', focusOn);
+
   const addCol = document.createElement('button');
   addCol.className = 'add-column-btn';
   addCol.textContent = '+ Add category';
-  addCol.onclick = () => {
-    const name = prompt('Category name:');
-    if (name && name.trim()) {
-      const trimmed = name.trim();
-      if (state.categories.some(c => c.name === trimmed)) {
-        showToast('That category already exists');
-        return;
-      }
-      state.categories.push(createCategoryMeta(trimmed, state.categories.length));
-      if (trimmed === PROTECTED_CATEGORY) state.randomRemoved = false;
-      saveState();
-      render();
-    }
-  };
-  columnsEl.appendChild(addCol);
+  addCol.onclick = openCategoryPicker;
+  if (!focusOn) columnsEl.appendChild(addCol);
 
   bindHandlers();
 }
@@ -3251,6 +4662,7 @@ function bindHandlers() {
         render();
         return;
       }
+      Object.keys(repeatDrafts).forEach(k => { if (k.startsWith('edit:')) delete repeatDrafts[k]; });
       editingId = id;
       render();
       const editEl = document.querySelector(`[data-edit-id="${editingId}"]`);
@@ -3304,6 +4716,8 @@ function bindHandlers() {
       const task = state.tasks.find(t => t.id === id);
       if (task && task.category !== targetCat) {
         task.category = targetCat;
+        const rec = task.recurrenceId && state.recurrences && state.recurrences[task.recurrenceId];
+        if (rec) rec.category = targetCat;
         saveState();
         render();
       }
@@ -3372,6 +4786,7 @@ function bindHandlers() {
   document.querySelectorAll('[data-add-toggle]').forEach(btn => {
     btn.addEventListener('click', () => {
       addingFor = btn.dataset.addToggle;
+      delete repeatDrafts['add:' + addingFor];
       render();
       const titleInput = document.querySelector(`.add-task-title[data-add-cat="${CSS.escape(addingFor)}"]`);
       if (titleInput) titleInput.focus();
@@ -3389,10 +4804,20 @@ function bindHandlers() {
     btn.addEventListener('click', () => submitAddTask(btn.dataset.addSubmit));
   });
 
-  document.querySelectorAll('[data-add-recurring], [data-edit-recurring]').forEach(btn => {
+  document.querySelectorAll('[data-move-week]').forEach(btn => {
     btn.addEventListener('click', e => {
       e.stopPropagation();
-      btn.classList.toggle('active');
+      const id = btn.dataset.moveId;
+      saveEdit(id);
+      moveTaskWeeks(id, Number(btn.dataset.moveWeek));
+    });
+  });
+  bindRepeatSelects();
+  document.querySelectorAll('.add-task-date, .edit-deadline').forEach(input => {
+    input.addEventListener('change', () => {
+      const scope = input.closest('.add-task, .task-edit');
+      const sel = scope && scope.querySelector('.repeat-select');
+      if (sel) refreshRepeatSelect(sel, baseDateForRepeatKey(sel.dataset.repeatKey));
     });
   });
 
@@ -3444,6 +4869,7 @@ function bindHandlers() {
         meta.icon = pickIcon(newName);
       }
       state.tasks.forEach(t => { if (t.category === old) t.category = newName; });
+      Object.values(state.recurrences || {}).forEach(r => { if (r.category === old) r.category = newName; });
       saveState();
       render();
     };
@@ -3457,24 +4883,48 @@ function bindHandlers() {
   document.querySelectorAll('[data-delete-cat]').forEach(btn => {
     btn.addEventListener('click', e => {
       e.stopPropagation();
-      const cat = btn.dataset.deleteCat;
-      const taskCount = state.tasks.filter(t => t.category === cat).length;
-      const msg = taskCount > 0
-        ? `Delete category "${cat}" and its ${taskCount} task(s)?`
-        : `Delete category "${cat}"?`;
-      if (confirm(msg)) {
-        state.categories = state.categories.filter(c => c.name !== cat);
-        state.tasks = state.tasks.filter(t => t.category !== cat);
-        if (cat === PROTECTED_CATEGORY) state.randomRemoved = true;
-        saveState();
-        render();
-      }
+      openCategoryDelete(btn.dataset.deleteCat);
     });
   });
 }
 
-document.getElementById('prev-week').onclick = () => { viewWeekId = shiftWeek(viewWeekId, -1); render(); };
-document.getElementById('next-week').onclick = () => { viewWeekId = shiftWeek(viewWeekId, 1); render(); };
+document.getElementById('prev-week').onclick = () => { focusToday = false; viewWeekId = shiftWeek(viewWeekId, -1); render(); };
+/* Drop a task on ◀ / ▶ to move it a week back / forward. */
+[['prev-week', -1], ['next-week', 1]].forEach(([elId, delta]) => {
+  const btn = document.getElementById(elId);
+  btn.addEventListener('dragover', e => {
+    if (draggingCat) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    btn.classList.add('week-drop');
+  });
+  btn.addEventListener('dragleave', () => btn.classList.remove('week-drop'));
+  btn.addEventListener('drop', e => {
+    e.preventDefault();
+    btn.classList.remove('week-drop');
+    if (draggingCat) return;
+    const id = e.dataTransfer.getData('text/plain');
+    if (state.tasks.some(t => t.id === id)) moveTaskWeeks(id, delta);
+  });
+});
+
+document.getElementById('focus-btn').onclick = () => {
+  focusToday = !(focusToday && viewWeekId === getISOWeek(new Date()));
+  viewWeekId = getISOWeek(new Date());
+  render();
+};
+document.getElementById('holiday-btn').onclick = openHolidayModal;
+document.getElementById('holiday-add').onclick = addHoliday;
+document.getElementById('holiday-close').onclick = () => document.getElementById('holiday-modal').classList.remove('show');
+document.getElementById('holiday-modal').addEventListener('click', e => {
+  if (e.target.id === 'holiday-modal') e.target.classList.remove('show');
+});
+document.getElementById('next-week').onclick = () => {
+  focusToday = false;
+  viewWeekId = shiftWeek(viewWeekId, 1);
+  if (ensureRecurringInstances(getISOWeek(new Date()))) saveStateNoUndo();
+  render();
+};
 document.getElementById('today-btn').onclick = () => { viewWeekId = getISOWeek(new Date()); render(); };
 document.getElementById('undo-btn').onclick = undo;
 document.getElementById('redo-btn').onclick = redo;
@@ -3482,7 +4932,18 @@ document.getElementById('redo-btn').onclick = redo;
 document.getElementById('add-hours-btn').onclick = () => openHoursModal();
 document.getElementById('set-intentions-btn').onclick = openIntentionsModal;
 document.getElementById('hours-submit').onclick = submitHours;
+document.getElementById('hours-start-timer').onclick = () => {
+  const label = document.getElementById('hours-label-input').value.trim();
+  if (!label) { document.getElementById('hours-label-input').focus(); showToast('Pick a time category first'); return; }
+  closeHoursModal();
+  startTimer(label);
+};
 document.getElementById('hours-cancel').onclick = closeHoursModal;
+document.getElementById('hours-log-btn').onclick = openHoursLog;
+document.getElementById('hours-log-close').onclick = closeHoursLog;
+document.getElementById('hours-log-modal').addEventListener('click', e => {
+  if (e.target.id === 'hours-log-modal') closeHoursLog();
+});
 document.getElementById('hours-modal').addEventListener('click', e => {
   if (e.target.id === 'hours-modal') closeHoursModal();
 });
@@ -3500,11 +4961,10 @@ document.querySelectorAll('[data-hours-view]').forEach(btn => {
   btn.addEventListener('click', () => { hoursView = btn.dataset.hoursView; renderHours(); });
 });
 
-document.getElementById('intent-week-hours').addEventListener('input', updateIntentSummary);
 document.getElementById('intent-save').onclick = saveIntentions;
 document.getElementById('intent-cancel').onclick = closeIntentionsModal;
 document.getElementById('intent-add').onclick = () => {
-  intentDraft.push({ label: '', hours: 0, colorIndex: nextDraftColorIndex() });
+  intentDraft.push({ label: '', percent: 0, colorIndex: nextDraftColorIndex() });
   renderIntentDraft();
   const rows = document.querySelectorAll('#intent-rows .intent-label');
   if (rows.length) rows[rows.length - 1].focus();
@@ -3519,6 +4979,18 @@ function nextDraftColorIndex() {
   return used.size % HOUR_PALETTE.length;
 }
 
+['rr-interval', 'rr-freq', 'rr-month-mode', 'rr-start', 'rr-until', 'rr-count'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => { readCustomRepeat(); renderCustomRepeat(); });
+});
+document.querySelectorAll('input[name="rr-end"]').forEach(r => {
+  r.addEventListener('change', () => { readCustomRepeat(); renderCustomRepeat(); });
+});
+document.getElementById('rr-done').onclick = () => closeCustomRepeat(true);
+document.getElementById('rr-cancel').onclick = () => closeCustomRepeat(false);
+document.getElementById('rr-modal').addEventListener('click', e => {
+  if (e.target.id === 'rr-modal') closeCustomRepeat(false);
+});
+
 document.getElementById('notes-close').onclick = closeNotes;
 document.getElementById('notes-modal').addEventListener('click', e => {
   if (e.target.id === 'notes-modal') closeNotes();
@@ -3530,8 +5002,14 @@ document.querySelectorAll('[data-note-tool]').forEach(btn => {
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    if (document.getElementById('rr-modal').classList.contains('show')) { e.preventDefault(); closeCustomRepeat(false); return; }
+    for (const id of ['catpick-modal', 'catdel-modal', 'recurring-delete-modal', 'holiday-modal']) {
+      const m = document.getElementById(id);
+      if (m.classList.contains('show')) { e.preventDefault(); m.classList.remove('show'); return; }
+    }
     if (notesTaskId) { e.preventDefault(); closeNotes(); return; }
     if (document.getElementById('hours-modal').classList.contains('show')) { e.preventDefault(); closeHoursModal(); return; }
+    if (document.getElementById('hours-log-modal').classList.contains('show')) { e.preventDefault(); closeHoursLog(); return; }
     if (document.getElementById('intentions-modal').classList.contains('show')) { e.preventDefault(); closeIntentionsModal(); return; }
   }
   const tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -3563,7 +5041,9 @@ document.getElementById('import-file').onchange = e => {
       const data = JSON.parse(reader.result);
       if (!Array.isArray(data.tasks) || !Array.isArray(data.categories)) throw new Error('Invalid format');
       if (!confirm('Replace current data with imported file? This cannot be undone.')) return;
-      state = data;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      state = loadState();
+      rolloverIfNeeded();
       saveState();
       render();
       showToast('Data imported');
@@ -3577,6 +5057,26 @@ document.getElementById('import-file').onchange = e => {
 
 const rolledCount = rolloverIfNeeded();
 render();
+
+/* At midnight a daily task's row moves on to the new day's fresh copy (and a
+   new week rolls over). Also catch up after the laptop has been asleep. */
+let lastRenderDay = todayStr();
+function catchUpDay() {
+  if (todayStr() === lastRenderDay) return;
+  lastRenderDay = todayStr();
+  const wasCurrent = viewWeekId === state.lastRolloverWeek;
+  const moved = rolloverIfNeeded();
+  if (wasCurrent) viewWeekId = getISOWeek(new Date());
+  render();
+  if (moved > 0) showToast(`Moved ${moved} unfinished task${moved === 1 ? '' : 's'} to this week`);
+}
+function scheduleMidnight() {
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
+  setTimeout(() => { catchUpDay(); scheduleMidnight(); }, next - now);
+}
+scheduleMidnight();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) catchUpDay(); });
 if (rolledCount > 0) showToast(`Moved ${rolledCount} unfinished task${rolledCount === 1 ? '' : 's'} to this week`);
 </script>
 </body>
