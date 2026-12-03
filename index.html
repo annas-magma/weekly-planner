@@ -957,6 +957,8 @@
     border-radius: 8px;
     font-size: 12px;
   }
+  /* display:flex above would otherwise beat the hidden attribute */
+  .hours-timer[hidden], .hours-holiday[hidden], .hours-suggest[hidden] { display: none; }
   .hours-timer { background: var(--rose-bg); color: var(--rose-text); }
   .hours-timer b { font-variant-numeric: tabular-nums; }
   .hours-timer span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
